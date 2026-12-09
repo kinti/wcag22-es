@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+
+        <title>Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2</title>
+    	<script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove"></script>
+    	<script src="../script/wcag.js" class="remove"></script>
+    	<script src="respec-config.js" class="remove"></script>
+    	<script src="../biblio.js" class="remove"></script>
+    	<link rel="stylesheet" type="text/css" href="../css/sources.css" class="remove"/>
+        <link rel="stylesheet" type="text/css" href="guidelines.css"/>
+    </head>
+    <body>
+        <section id="abstract">
+            <p>Las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 cubren una amplia gama de recomendaciones para hacer el contenido web más accesible. Seguir estas pautas hará el contenido más accesible a un abanico más amplio de personas con discapacidad, con adaptaciones para ceguera y baja visión, sordera y pérdida de audición, movimiento limitado, discapacidades del habla, fotosensibilidad y combinaciones de éstas, así como alguna adaptación para discapacidades del aprendizaje y limitaciones cognitivas; pero no atenderá todas las necesidades de usuario de las personas con estas discapacidades. Estas pautas abordan la accesibilidad del contenido web en cualquier tipo de dispositivo (incluidos ordenadores de sobremesa, portátiles, quioscos y dispositivos móviles). Seguir estas pautas también suele hacer el contenido web más utilizable para los usuarios en general.</p>
+        	<p>Los criterios de conformidad de WCAG 2.2 están redactados como afirmaciones verificables que no son específicas de una tecnología. La orientación sobre cómo satisfacer los criterios de conformidad en tecnologías específicas, así como la información general sobre la interpretación de los criterios de conformidad, se proporciona en documentos independientes. Véase la <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">Visión general de las Pautas de Accesibilidad para el Contenido Web (WCAG)</a> para una introducción y enlaces al material técnico y educativo sobre WCAG.</p>
+            <p>WCAG 2.2 amplía las <a href="https://www.w3.org/TR/WCAG21/">Pautas de Accesibilidad para el Contenido Web 2.1</a> [[WCAG21]], publicadas como Recomendación del W3C en junio de 2018. El contenido que cumple con WCAG 2.2 también cumple con WCAG 2.0 y WCAG 2.1. El Grupo de Trabajo prevé que, para las políticas que exigen conformidad con WCAG 2.0 o WCAG 2.1, WCAG 2.2 pueda proporcionar un medio alternativo de conformidad. La publicación de WCAG 2.2 no desaprueba ni sustituye a WCAG 2.0 o WCAG 2.1. Mientras WCAG 2.0 y WCAG 2.1 sigan siendo Recomendaciones del W3C, el W3C aconseja el uso de WCAG 2.2 para maximizar la aplicabilidad futura de los esfuerzos de accesibilidad. El W3C también fomenta el uso de la versión más actual de WCAG al desarrollar o actualizar políticas de accesibilidad web.</p>
+        </section>
+        <section id="sotd">
+          <p>Para hacer comentarios, <a href="https://github.com/w3c/wcag/issues/new">abra una incidencia en el
+            repositorio de GitHub de WCAG del <abbr title="World Wide Web Consortium">W3C</abbr></a>.
+            Aunque los criterios de conformidad propuestos en este documento hacen referencia a incidencias que siguen la
+            discusión, el Grupo de Trabajo solicita que los comentarios públicos se presenten como incidencias nuevas,
+            una incidencia por cada comentario discreto. Crear una cuenta de GitHub para presentar incidencias es gratuito.
+            Si presentar incidencias en GitHub no es viable, envíe un correo electrónico a <a href="mailto:public-agwg-comments@w3.org?subject=WCAG%202.2%20public%20comment">public-agwg-comments@w3.org</a> (<a href="https://lists.w3.org/Archives/Public/public-agwg-comments/">archivo de comentarios</a>).</p>
+        </section>
+        <section class="informative introductory" id="intro">
+			<h2>Introducción</h2>
+			<section id="background-on-wcag-2">
+				<h3>Antecedentes de WCAG 2</h3>
+				<p>Las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 definen cómo hacer el contenido web más accesible para las personas con discapacidad. La accesibilidad abarca una amplia gama de discapacidades, incluidas las visuales, auditivas, físicas, del habla, cognitivas, del lenguaje, del aprendizaje y neurológicas. Aunque estas pautas cubren una amplia gama de cuestiones, no pueden atender las necesidades de las personas con todos los tipos, grados y combinaciones de discapacidad. Estas pautas también hacen el contenido web más utilizable por personas mayores con capacidades cambiantes debidas a la edad y a menudo mejoran la usabilidad para los usuarios en general.</p>
+				<p>WCAG 2.2 se desarrolla mediante el <a href="https://www.w3.org/WAI/standards-guidelines/w3c-process/">proceso del W3C</a> en cooperación con individuos y organizaciones de todo el mundo, con el objetivo de proporcionar una norma compartida de accesibilidad de contenido web que satisfaga las necesidades de individuos, organizaciones y gobiernos a nivel internacional. WCAG 2.2 se basa en WCAG 2.0 [[WCAG20]] y WCAG 2.1 [[WCAG21]], que a su vez se basaron en WCAG 1.0 [[WAI-WEBCONTENT]], y está diseñado para aplicarse ampliamente a diferentes tecnologías web ahora y en el futuro, y para poder verificarse con una combinación de pruebas automatizadas y evaluación humana. Para una introducción a WCAG, véase la <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">Visión general de las Pautas de Accesibilidad para el Contenido Web (WCAG)</a>.</p>
+
+				<p>Se encontraron desafíos significativos al definir criterios adicionales para abordar las discapacidades cognitivas, del lenguaje y del aprendizaje, incluido un plazo breve para el desarrollo, así como dificultades para alcanzar un consenso sobre la verificabilidad, la implementabilidad y las consideraciones internacionales de las propuestas. El trabajo continuará en esta área en futuras versiones de WCAG. Animamos a los autores a consultar nuestra orientación complementaria sobre <a href="https://www.w3.org/WAI/standards-guidelines/wcag/#supplement">cómo mejorar la inclusión de las personas con discapacidad, incluidas las discapacidades del aprendizaje y cognitivas, las personas con baja visión y más</a>.</p>
+
+				<p>La accesibilidad web depende no sólo del contenido accesible, sino también de los navegadores web accesibles y otros agentes de usuario. Las herramientas de autor también tienen un papel importante en la accesibilidad web. Para una visión general de cómo funcionan conjuntamente estos componentes del desarrollo y la interacción web, véase:</p>
+				<ul>
+					<li><strong><a href="https://www.w3.org/WAI/fundamentals/components/">Componentes esenciales de la accesibilidad web</a></strong></li>
+					<li><strong><a href="https://www.w3.org/WAI/standards-guidelines/uaag/">Visión general de las Pautas de Accesibilidad de Agentes de Usuario (UAAG)</a></strong></li>
+					<li><strong><a href="https://www.w3.org/WAI/standards-guidelines/atag/">Visión general de las Pautas de Accesibilidad de Herramientas de Autor (ATAG)</a></strong></li>
+                </ul>
+                <p>Cuando este documento se refiere a <q>WCAG 2</q>, se entiende cualquier y todas las versiones de WCAG que empiezan por 2.</p>
+			</section>
+			<section id="wcag-2-layers-of-guidance">
+				<h3>Capas de orientación de WCAG 2</h3>
+				<p>Los individuos y organizaciones que usan WCAG varían ampliamente e incluyen diseñadores y desarrolladores web, responsables de políticas, agentes de compras, docentes y estudiantes. Para satisfacer las necesidades variadas de esta audiencia, se proporcionan varias capas de orientación, incluidos <em>principios</em> generales, <em>pautas</em> generales, <em>criterios de conformidad</em> verificables y una rica colección de <em>técnicas suficientes</em>, <em>técnicas consultivas</em> y <em>fallos comunes documentados</em> con ejemplos, enlaces a recursos y código.</p>
+				<ul>
+					<li>
+						<p><strong>Principios</strong> - En la cima se encuentran cuatro principios que proporcionan los cimientos de la accesibilidad web: <em>perceptible, operable, comprensible y robusto</em>. Véase también <a href="https://www.w3.org/WAI/WCAG22/Understanding/intro#understanding-the-four-principles-of-accessibility">Comprender los cuatro principios de la accesibilidad</a>.</p>
+					</li>
+					<li>
+						<p><strong>Pautas</strong> - Bajo los principios están las pautas. Las 13 pautas proporcionan los objetivos básicos hacia los que los autores deben trabajar para hacer el contenido más accesible a usuarios con diferentes discapacidades. Las pautas no son verificables, pero proporcionan el marco y los objetivos generales que ayudan a los autores a comprender los criterios de conformidad y a implementar mejor las técnicas.</p>
+					</li>
+					<li>
+						<p><strong>Criterios de conformidad</strong> - Para cada pauta se proporcionan criterios de conformidad verificables que permiten usar WCAG 2.2 donde se necesiten requisitos y pruebas de conformidad, como en especificaciones de diseño, compras, regulación y acuerdos contractuales. Para satisfacer las necesidades de grupos y situaciones diferentes, se definen tres niveles de conformidad: A (el más bajo), AA y AAA (el más alto). Puede encontrarse información adicional sobre los niveles de WCAG en <a href="https://www.w3.org/WAI/WCAG22/Understanding/conformance#levels">Comprender los niveles de conformidad</a>.</p>
+					</li>
+					<li>
+						<p><strong>Técnicas suficientes y consultivas</strong> - Para cada una de las <em>pautas</em> y <em>criterios de conformidad</em> del propio documento WCAG 2.2, el grupo de trabajo también ha documentado una amplia variedad de <em>técnicas</em>. Las técnicas son informativas y se dividen en dos categorías: las <em>suficientes</em> para cumplir los criterios de conformidad y las <em>consultivas</em>. Las técnicas consultivas van más allá de lo exigido por los criterios de conformidad individuales y permiten a los autores abordar mejor las pautas. Algunas técnicas consultivas abordan barreras de accesibilidad que no cubren los criterios de conformidad verificables. Cuando se conocen fallos comunes, éstos también se documentan. Véase también <a href="https://www.w3.org/WAI/WCAG22/Understanding/understanding-techniques">Técnicas suficientes y consultivas en Comprender WCAG 2.2</a>.</p>
+					</li>
+				</ul>
+				<p>Todas estas capas de orientación (principios, pautas, criterios de conformidad y técnicas suficientes y consultivas) funcionan conjuntamente para proporcionar orientación sobre cómo hacer el contenido más accesible. Se anima a los autores a consultar y aplicar todas las capas que puedan, incluidas las técnicas consultivas, para abordar lo mejor posible las necesidades de la más amplia gama posible de usuarios.</p>
+				<p>Nótese que incluso el contenido que cumple en el nivel más alto (AAA) no será accesible para individuos con todos los tipos, grados o combinaciones de discapacidad, particularmente en las áreas cognitiva, del lenguaje y del aprendizaje. Se anima a los autores a considerar toda la gama de técnicas, incluidas las consultivas, <a href="https://www.w3.org/TR/coga-usable/">Hacer el contenido utilizable para personas con discapacidades cognitivas y del aprendizaje</a>, así como a buscar asesoramiento pertinente sobre las mejores prácticas actuales para garantizar que el contenido web sea accesible, en la medida de lo posible, para esta comunidad. <a href="https://www.w3.org/WAI/WCAG22/Understanding/understanding-metadata">Metadatos</a> pueden ayudar a los usuarios a encontrar el contenido más adecuado para sus necesidades. </p>
+			</section>
+			<section id="wcag-2-2-supporting-documents">
+				<h3>Documentos de apoyo de WCAG 2.2</h3>
+				<p>El documento WCAG 2.2 está diseñado para satisfacer las necesidades de quienes necesitan una norma técnica estable y citable como referencia. Otros documentos, llamados documentos de apoyo, se basan en el documento WCAG 2.2 y abordan otros propósitos importantes, incluida la posibilidad de actualizarse para describir cómo se aplicaría WCAG con nuevas tecnologías. Los documentos de apoyo incluyen: </p>
+				<ol class="enumar">
+					<li>
+						<p><strong><a href="https://www.w3.org/WAI/WCAG22/quickref/">Cómo cumplir WCAG 2.2</a></strong> - Una referencia rápida personalizable de WCAG 2.2 que incluye todas las pautas, criterios de conformidad y técnicas para que los autores las usen al desarrollar y evaluar contenido web. Incluye contenido de WCAG 2.0, 2.1 y 2.2, y puede filtrarse de muchas maneras para ayudar a los autores a centrarse en el contenido pertinente.</p>
+					</li>
+					<li>
+						<p><strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/">Comprender WCAG 2.2</a></strong> - Una guía para comprender e implementar WCAG 2.2. Hay un breve documento de «Comprender» para cada pauta y criterio de conformidad de WCAG 2.2, además de temas clave.</p>
+					</li>
+					<li>
+						<p><strong><a href="https://www.w3.org/WAI/WCAG22/Techniques/">Técnicas para WCAG 2.2</a></strong> - Una colección de técnicas y fallos comunes, cada uno en un documento independiente que incluye una descripción, ejemplos, código y pruebas.</p>
+					</li>
+					<li>
+						<p><strong><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">Los documentos WCAG 2</a></strong> - Una breve introducción a los documentos de apoyo de WCAG 2 y a la orientación complementaria.</p>
+					</li>
+          <li><p><strong><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">Novedades de WCAG 2.2</a></strong> presenta los nuevos criterios de conformidad con citas de personajes que ilustran los problemas de accesibilidad. </p></li>
+				</ol>
+				<p>Véase la <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">Visión general de las Pautas de Accesibilidad para el Contenido Web (WCAG)</a> para una descripción del material de apoyo de WCAG 2.2, incluidos recursos educativos relacionados con WCAG 2. Recursos adicionales que cubren temas como el caso de negocio de la accesibilidad web, la planificación de la implementación para mejorar la accesibilidad de los sitios web y las políticas de accesibilidad se enumeran en <a href="https://www.w3.org/WAI/Resources/Overview">Recursos del WAI</a>.</p>
+			</section>
+        	<section id="requirements-for-wcag-2-2">
+        		<h3>Requisitos para WCAG 2.2</h3>
+                <p>WCAG 2.2 satisface un conjunto de <a href="https://w3c.github.io/wcag/requirements/22/">requisitos para WCAG 2.2</a> que, a su vez, heredan requisitos de versiones anteriores de WCAG 2. Los requisitos estructuran el marco general de las pautas y garantizan la retrocompatibilidad. El Grupo de Trabajo también usó un conjunto menos formal de criterios de aceptación para los criterios de conformidad, para ayudar a garantizar que los criterios de conformidad sean similares en estilo y calidad a los de WCAG 2.0. Estos requisitos restringieron lo que podía incluirse en WCAG 2.2. Esta restricción fue importante para preservar su naturaleza como versión menor de WCAG 2.</p>
+        	</section>
+    		<section id="comparison-with-wcag-2-1">
+                <h3>Comparación con WCAG 2.1</h3>
+                <p>WCAG 2.2 se inició con el objetivo de continuar el trabajo de WCAG 2.1: mejorar la orientación de accesibilidad para tres grandes grupos: usuarios con discapacidades cognitivas o del aprendizaje, usuarios con baja visión y usuarios con discapacidad en dispositivos móviles. Se propusieron y evaluaron muchas maneras de satisfacer estas necesidades, y un conjunto de ellas fue refinado por el Grupo de Trabajo. Los requisitos estructurales heredados de WCAG 2.0, la claridad e impacto de las propuestas, y el calendario condujeron al conjunto final de criterios de conformidad incluidos en esta versión. El Grupo de Trabajo considera que WCAG 2.2 avanza incrementalmente en la orientación de accesibilidad de contenido web para todas estas áreas, pero subraya que estas pautas no satisfacen todas las necesidades de usuario.</p>
+
+				<p>WCAG 2.2 se basa en WCAG 2.1 y es retrocompatible con él, lo que significa que las páginas web que cumplen con WCAG 2.2 son al menos tan accesibles como las páginas que cumplen con WCAG 2.1. Se han añadido requisitos que se basan en 2.1 y 2.0. WCAG 2.2 ha eliminado un criterio de conformidad, <a href="#parsing">4.1.1 Procesamiento (Obsoleto y eliminado)</a>. Los autores a quienes una política les exige cumplir con WCAG 2.0 o 2.1 podrán actualizar el contenido a WCAG 2.2, pero pueden necesitar seguir verificando e informando sobre el 4.1.1. Los autores que sigan más de una versión de las pautas deben conocer las siguientes adiciones.</p>
+				<section id="new-features-in-wcag-2-2">
+					<h4>Novedades de WCAG 2.2</h4>
+					<p>WCAG 2.2 amplía WCAG 2.1 añadiendo nuevos criterios de conformidad, definiciones para apoyarlos y pautas para organizar las adiciones. Este enfoque aditivo ayuda a dejar claro que los sitios que cumplen con WCAG 2.2 también cumplen con WCAG 2.1. El Grupo de Trabajo de Pautas de Accesibilidad recomienda que los sitios adopten WCAG 2.2 como su nuevo objetivo de conformidad, incluso si las obligaciones formales mencionan versiones anteriores, para proporcionar una accesibilidad mejorada y anticipar futuros cambios de política.</p>
+          <p>Los siguientes criterios de conformidad son nuevos en WCAG 2.2:</p>
+                    <ul>
+						<li>2.4.11 <a href="#focus-not-obscured-minimum">Foco no ocultado (mínimo)</a> (AA)</li>
+						<li>2.4.12 <a href="#focus-not-obscured-enhanced">Foco no ocultado (mejorado)</a> (AAA)</li>
+                        <li>2.4.13 <a href="#focus-appearance">Apariencia del foco</a> (AAA)</li>
+						<li>2.5.7 <a href="#dragging-movements">Movimientos de arrastre</a> (AA)</li>
+						<li>2.5.8 <a href="#target-size-minimum">Tamaño del objetivo (mínimo)</a> (AA)</li>
+						<li>3.2.6 <a href="#consistent-help">Ayuda coherente</a> (A)</li>
+						<li>3.3.7 <a href="#redundant-entry">Entrada redundante</a> (A)</li>
+						<li>3.3.8 <a href="#accessible-authentication-minimum">Autenticación accesible (mínima)</a> (AA)</li>
+						<li>3.3.9 <a href="#accessible-authentication-enhanced">Autenticación accesible (mejorada)</a> (AAA)</li>
+					</ul>
+					<p>Los nuevos criterios de conformidad pueden hacer referencia a términos nuevos que también se han añadido al glosario y forman parte de los requisitos normativos de los criterios de conformidad.</p>
+          <p>WCAG 2.2 también introduce nuevas secciones que detallan aspectos de la especificación que pueden afectar a la <a href="#privacy-summary">privacidad</a> y la <a href="#security-summary">seguridad</a>.</p>
+
+				</section>
+				<section id="numbering-in-wcag-2-2">
+					<h4>Numeración en WCAG 2.2</h4>
+					<p>Para evitar confusión entre los implementadores para quienes la retrocompatibilidad con las versiones 2 de WCAG es importante, los nuevos criterios de conformidad de WCAG 2.2 se han añadido al final del conjunto de criterios de conformidad dentro de su pauta. Esto evita la necesidad de cambiar el número de sección de los criterios de conformidad de WCAG 2, que se produciría al insertar nuevos criterios de conformidad entre los criterios de conformidad existentes en la pauta, pero significa que los criterios de conformidad de cada pauta ya no están agrupados por nivel de conformidad. El orden de los criterios de conformidad dentro de cada pauta no implica información sobre el nivel de conformidad; sólo el indicador de nivel de conformidad (A / AA / AAA) en el propio criterio de conformidad lo indica. La <a href="https://www.w3.org/WAI/WCAG22/quickref/">Referencia rápida de WCAG 2.2</a> proporcionará una manera de ver los criterios de conformidad agrupados por nivel de conformidad, junto con muchas otras opciones de filtrado y ordenación.</p>
+				</section>
+				<section id="conformance-to-wcag-2-2">
+					<h4>Conformidad con WCAG 2.2</h4>
+					<p>WCAG 2.2 usa el mismo modelo de conformidad que WCAG 2.0. Está previsto que los sitios que cumplen con WCAG 2.2 también cumplan con WCAG 2.0 y WCAG 2.1, lo que significa que satisfacen los requisitos de cualquier política que haga referencia a WCAG 2.0 o WCAG 2.1, mientras que también satisfacen mejor las necesidades de los usuarios en la Web actual. </p>
+				</section>
+			</section>
+        	<section id="later-versions-of-accessibility-guidelines">
+        		<h3>Versiones posteriores de las pautas de accesibilidad</h3>
+        		<p>En paralelo con WCAG 2.2, el Grupo de Trabajo de Pautas de Accesibilidad está desarrollando otra versión principal de pautas de accesibilidad. Se espera que el resultado de este trabajo sea una reestructuración de la orientación de accesibilidad web más sustancial de lo que sería realista para versiones menores de WCAG 2. El trabajo sigue una metodología de diseño centrada en el usuario y orientada a la investigación para producir el resultado más eficaz y flexible, incluidos los roles de creación de contenido, apoyo de los agentes de usuario y apoyo de las herramientas de autor. Este es un esfuerzo de varios años, por lo que se necesita WCAG 2.2 como medida provisional para proporcionar orientación de accesibilidad web actualizada que refleje los cambios en la web desde la publicación de WCAG 2.0. El Grupo de Trabajo también podría desarrollar versiones provisionales adicionales, continuando con WCAG 2.2, en un plazo breve similar para proporcionar apoyo adicional mientras se completa la versión principal. </p>
+        	</section>
+        </section>
+        <section class="principle" id="perceivable">
+            <h2> Perceptible </h2>
+            <p>La información y los componentes de la interfaz de usuario deben ser presentables a los usuarios de maneras que puedan percibir.</p>
+
+            <section class="guideline" id="text-alternatives">
+                <h3>Alternativas de texto</h3>
+                <p>Proporcione alternativas de texto para cualquier contenido no textual, de modo que pueda convertirse en otras formas que las personas necesiten, como letra de gran tamaño, braille, voz, símbolos o un lenguaje más sencillo.</p>
+
+                <section data-include="sc/20/non-text-content.html" data-include-replace="true"></section>
+            </section>
+
+            <section class="guideline" id="time-based-media">
+                <h3>Medios basados en el tiempo</h3>
+                <p>Proporcione alternativas para los medios basados en el tiempo.</p>
+
+                <section data-include="sc/20/audio-only-and-video-only-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/captions-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/audio-description-or-media-alternative-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/captions-live.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/audio-description-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/sign-language-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/extended-audio-description-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/media-alternative-prerecorded.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/audio-only-live.html" data-include-replace="true"></section>
+            </section>
+
+            <section class="guideline" id="adaptable">
+                <h3>Adaptable</h3>
+                <p>Cree contenido que pueda presentarse de diferentes maneras (por ejemplo, con una disposición más sencilla) sin perder información ni estructura.</p>
+
+                <section data-include="sc/20/info-and-relationships.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/meaningful-sequence.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/sensory-characteristics.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/orientation.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/identify-input-purpose.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/identify-purpose.html" data-include-replace="true"></section>
+
+          </section>
+
+            <section class="guideline" id="distinguishable">
+                <h3>Distinguible</h3>
+                <p>Facilite a los usuarios ver y oír el contenido, incluida la separación del primer plano respecto del fondo.</p>
+
+                <section data-include="sc/20/use-of-color.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/audio-control.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/contrast-minimum.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/resize-text.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/images-of-text.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/contrast-enhanced.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/low-or-no-background-audio.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/visual-presentation.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/images-of-text-no-exception.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/reflow.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/non-text-contrast.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/text-spacing.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/content-on-hover-or-focus.html" data-include-replace="true"></section>
+
+            </section>
+
+        </section>
+        <section class="principle" id="operable">
+            <h2>Operable </h2>
+            <p>Los componentes de la interfaz de usuario y la navegación deben ser operables.</p>
+
+            <section class="guideline" id="keyboard-accessible">
+                <h3>Accesible por teclado</h3>
+                <p>Haga que toda la funcionalidad esté disponible desde un teclado.</p>
+
+                <section data-include="sc/20/keyboard.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/no-keyboard-trap.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/keyboard-no-exception.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/character-key-shortcuts.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="enough-time">
+                <h3>Tiempo suficiente</h3>
+                <p>Proporcione a los usuarios tiempo suficiente para leer y usar el contenido.</p>
+
+                <section data-include="sc/20/timing-adjustable.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/pause-stop-hide.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/no-timing.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/interruptions.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/re-authenticating.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/timeouts.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="seizures-and-physical-reactions">
+                <h3>Convulsiones y reacciones físicas</h3>
+                <p>No diseñe contenido de una manera que se sepa que provoca convulsiones o reacciones físicas.</p>
+
+                <section data-include="sc/20/three-flashes-or-below-threshold.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/three-flashes.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/animation-from-interactions.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="navigable">
+                <h3>Navegable</h3>
+                <p>Proporcione maneras de ayudar a los usuarios a navegar, encontrar contenido y determinar dónde se encuentran.</p>
+
+                <section data-include="sc/20/bypass-blocks.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/page-titled.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/focus-order.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/link-purpose-in-context.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/multiple-ways.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/headings-and-labels.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/focus-visible.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/location.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/link-purpose-link-only.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/section-headings.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/focus-not-obscured-minimum.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/focus-not-obscured-enhanced.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/focus-appearance.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="input-modalities">
+                <h3>Modalidades de entrada</h3>
+                <p>Facilite que los usuarios operen la funcionalidad a través de diversas entradas más allá del teclado.</p>
+
+                <section data-include="sc/21/pointer-gestures.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/pointer-cancellation.html" data-include-replace="true"></section>
+
+              	<section data-include="sc/21/label-in-name.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/motion-actuation.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/target-size-enhanced.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/concurrent-input-mechanisms.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/dragging-movements.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/target-size-minimum.html" data-include-replace="true"></section>
+
+            </section>
+
+        </section>
+        <section class="principle" id="understandable">
+            <h2> Comprensible </h2>
+            <p>La información y el funcionamiento de la interfaz de usuario deben ser comprensibles.</p>
+
+            <section class="guideline" id="readable">
+                <h3>Legible</h3>
+                <p>Haga el contenido de texto legible y comprensible.</p>
+
+                <section data-include="sc/20/language-of-page.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/language-of-parts.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/unusual-words.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/abbreviations.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/reading-level.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/pronunciation.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="predictable">
+                <h3>Predecible</h3>
+                <p>Haga que las páginas web aparezcan y operen de maneras predecibles.</p>
+
+                <section data-include="sc/20/on-focus.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/on-input.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/consistent-navigation.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/consistent-identification.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/change-on-request.html" data-include-replace="true"></section>
+
+				<section data-include="sc/22/consistent-help.html" data-include-replace="true"></section>
+
+            </section>
+
+            <section class="guideline" id="input-assistance">
+                <h3>Asistencia de entrada</h3>
+                <p>Ayude a los usuarios a evitar y corregir errores.</p>
+
+                <section data-include="sc/20/error-identification.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/labels-or-instructions.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/error-suggestion.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/error-prevention-legal-financial-data.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/help.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/error-prevention-all.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/redundant-entry.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/accessible-authentication-minimum.html" data-include-replace="true"></section>
+
+                <section data-include="sc/22/accessible-authentication-enhanced.html" data-include-replace="true"></section>
+
+            </section>
+
+        </section>
+        <section class="principle" id="robust">
+            <h2> Robusto </h2>
+            <p>El contenido debe ser lo bastante robusto como para poder ser interpretado por una amplia variedad de agentes de usuario, incluidas las tecnologías de apoyo.</p>
+
+            <section class="guideline" id="compatible">
+                <h3>Compatible</h3>
+                <p>Maximice la compatibilidad con los agentes de usuario actuales y futuros, incluidas las tecnologías de apoyo.</p>
+
+                <section data-include="sc/20/parsing.html" data-include-replace="true"></section>
+
+                <section data-include="sc/20/name-role-value.html" data-include-replace="true"></section>
+
+                <section data-include="sc/21/status-messages.html" data-include-replace="true"></section>
+
+           </section>
+
+        </section>
+        <section>
+            <h1>Conformidad</h1>
+
+            <p>Esta sección enumera los requisitos de <a>conformidad</a> con WCAG 2.2. También da información sobre cómo hacer declaraciones de conformidad, que son opcionales. Finalmente, describe lo que significa estar <a>apoyado en la accesibilidad</a>, ya que sólo las maneras de usar tecnologías con apoyo de la accesibilidad pueden ser <a>de confianza</a> para la conformidad. <a href="https://www.w3.org/WAI/WCAG22/Understanding/conformance">Comprender la conformidad</a> incluye una explicación adicional del concepto de apoyo de la accesibilidad.</p>
+
+        	<section id="interpreting-normative-requirements">
+        		<h2>Interpretación de los requisitos normativos</h2>
+
+        		<p>El contenido principal de WCAG 2.2 es <a>normativo</a> y define requisitos que afectan a las declaraciones de conformidad. El material introductorio, los apéndices, las secciones marcadas como «no normativas», los diagramas, los ejemplos y las notas son <a>informativos</a> (no normativos). El material no normativo proporciona información consultiva que ayuda a interpretar las pautas, pero no crea requisitos que afecten a una declaración de conformidad.</p>
+        		<p>Las palabras clave PUEDE (MAY), DEBE (MUST), NO DEBE (MUST NOT), NO RECOMENDADO (NOT RECOMMENDED), RECOMENDADO (RECOMMENDED), DEBERÍA (SHOULD) y NO DEBERÍA (SHOULD NOT) deben interpretarse como se describe en [[RFC2119]].</p>
+        	</section>
+
+            <section id="conformance-reqs">
+                <h2>Requisitos de conformidad</h2>
+                <p>Para que una página web cumpla con WCAG 2.2, deben satisfacerse todos los siguientes requisitos de conformidad:</p>
+
+				<!-- This section is quoted in Understanding Conformance. If updated, the update needs to be copied there. -->
+                <section id="cc1">
+                    <h3>Nivel de conformidad</h3>
+                    <p>Se cumple plenamente uno de los siguientes niveles de conformidad.</p>
+                    <ul>
+                        <li id="cc1_A">Para la conformidad de Nivel A (el nivel mínimo de conformidad), la <a>página web</a>
+                            <a>satisface</a> todos los criterios de conformidad de Nivel A, o se proporciona una <a>versión alternativa conforme</a>.</li>
+                        <li id="cc1_AA">Para la conformidad de Nivel AA, la página web satisface todos los criterios de conformidad de Nivel A y de Nivel AA, o se proporciona una versión alternativa conforme de Nivel AA.</li>
+                        <li id="cc1_AAA">Para la conformidad de Nivel AAA, la página web satisface todos los criterios de conformidad de Nivel A, Nivel AA y Nivel AAA, o se proporciona una versión alternativa conforme de Nivel AAA.</li>
+                    </ul>
+                    <p class="note">Aunque la conformidad sólo puede alcanzarse en los niveles indicados, se anima a los autores a informar (en su declaración) de cualquier progreso hacia el cumplimiento de criterios de conformidad de todos los niveles por encima del nivel de conformidad alcanzado.</p>
+                    <p class="note">No se recomienda exigir la conformidad de Nivel AAA como política general para sitios enteros, porque no es posible satisfacer todos los criterios de conformidad de Nivel AAA para algunos contenidos.</p>
+                </section>
+
+            	<!-- This section is quoted in Understanding Conformance. If updated, the update needs to be copied there. -->
+            	<section id="cc2">
+                    <h3>Páginas completas</h3>
+                    <p>La <a>conformidad</a> (y el nivel de conformidad) se refiere sólo a <a>página(s) web</a> completas, y no puede alcanzarse si se excluye una parte de una página web.</p>
+                    <p class="note">A efectos de determinar la conformidad, las alternativas a parte del contenido de una página se consideran parte de la página cuando pueden obtenerse directamente de la página, por ejemplo, una descripción larga o una presentación alternativa de un vídeo.</p>
+                    <p class="note">Los autores de páginas web que no pueden cumplir debido a contenido fuera del control del autor pueden considerar una <a href="#conformance-partial">Declaración de conformidad parcial</a>.</p>
+                  <p class="note">Una página completa incluye cada variación de la página presentada automáticamente por la página para diversos tamaños de pantalla (por ejemplo, variaciones en una página web adaptable). Cada una de estas variaciones debe cumplir (o debe tener una versión alternativa conforme) para que la página entera cumpla.</p>
+                </section>
+
+            	<!-- This section is quoted in Understanding Conformance. If updated, the update needs to be copied there. -->
+            	<section id="cc3">
+                    <h3>Procesos completos</h3>
+                    <p>Cuando una <a>página web</a> es una de una serie de páginas web que presentan un <a>proceso</a> (es decir, una secuencia de pasos que deben completarse para realizar una actividad), todas las páginas web del proceso cumplen en el nivel especificado o superior. (No es posible la conformidad en un nivel particular si alguna página del proceso no cumple en ese nivel o superior.)</p>
+                    <aside class="example"><p>Una tienda en línea tiene una serie de páginas que se usan para seleccionar y comprar productos. Todas las páginas de la serie, de principio a fin (pago), cumplen para que cualquier página que forme parte del proceso cumpla.</p></aside>
+                </section>
+
+            	<!-- This section is quoted in Understanding Conformance. If updated, the update needs to be copied there. -->
+            	<section id="cc4">
+                    <h3>Sólo maneras de usar tecnologías con apoyo de la accesibilidad</h3>
+
+                    <p>Sólo las maneras <a>apoyadas en la accesibilidad</a> de usar <a>tecnologías</a> son <a>de confianza</a> para satisfacer los criterios de conformidad. Toda información o funcionalidad proporcionada de una manera sin apoyo de accesibilidad también está disponible de una manera con apoyo de accesibilidad. (Véase <a href="https://www.w3.org/WAI/WCAG22/Understanding/conformance#accessibility-support">Comprender el apoyo de la accesibilidad</a>.)</p>
+
+                </section>
+
+            	<!-- This section is quoted in Understanding Conformance. If updated, the update needs to be copied there. -->
+            	<section id="cc5">
+                    <h3>Sin interferencias</h3>
+                    <p>Si las <a> tecnologías </a> se usan de una manera que no está <a>apoyada en la accesibilidad</a>, o si se usan de una manera no conforme, entonces no bloquean la capacidad de los usuarios para acceder al resto de la página. Además, la <a>página web</a> en su conjunto sigue satisfaciendo los requisitos de conformidad bajo cada una de las siguientes condiciones:</p>
+                    <ol>
+                        <li>cuando cualquier tecnología que no es <a>de confianza</a> está activada en un agente de usuario,</li>
+                        <li>cuando cualquier tecnología que no es de confianza está desactivada en un agente de usuario, y</li>
+                        <li>cuando cualquier tecnología que no es de confianza no está soportada por un agente de usuario</li>
+                    </ol>
+                    <p>Además, los siguientes criterios de conformidad se aplican a todo el contenido de la página, incluido el contenido que de otro modo no es de confianza para alcanzar la conformidad, porque no cumplirlos podría interferir con cualquier uso de la página:</p>
+                    <ul>
+                        <li><strong>1.4.2 - Control del audio</strong>,</li>
+                        <li><strong>2.1.2 - Sin trampas para el foco del teclado</strong>,</li>
+                        <li><strong>2.3.1 - Umbral de tres destellos o menos</strong>, y</li>
+                        <li><strong>2.2.2 - Poner en pausa, detener, ocultar</strong>.</li>
+                    </ul>
+                    <p class="note">Si una página no puede cumplir (por ejemplo, una página de prueba de conformidad o una página de ejemplo), no puede incluirse en el alcance de la conformidad ni en una declaración de conformidad.</p>
+
+                	<p>Para más información, incluidos ejemplos, véase <a href="https://www.w3.org/WAI/WCAG22/Understanding/conformance#conformance-requirements">Comprender los requisitos de conformidad</a>.</p>
+
+                </section>
+            </section>
+
+            <section id="conformance-claims">
+                <h2>Declaraciones de conformidad (opcional) </h2>
+                <p>La conformidad se define sólo para <a>páginas web</a>. Sin embargo, puede hacerse una declaración de conformidad para cubrir una página, una serie de páginas o múltiples páginas web relacionadas.</p>
+
+                <section id="conformance-required">
+                    <h3>Componentes requeridos de una declaración de conformidad</h3>
+                    <p>Las declaraciones de conformidad <strong>no son requeridas</strong>. Los autores pueden cumplir con WCAG 2.2 sin hacer una declaración. Sin embargo, si se hace una declaración de conformidad, ésta <strong>debe</strong> incluir la siguiente información:</p>
+                    <ol>
+                        <li><strong>Fecha</strong> de la declaración</li>
+                        <li><strong>Título, versión y URI de las pautas </strong> «Pautas de Accesibilidad para el Contenido Web 2.2 en <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>»</li>
+                        <li><strong>Nivel de conformidad</strong> satisfecho: (Nivel A, AA o AAA)</li>
+                        <li>
+                            <p><strong>Una descripción concisa de las páginas web</strong>, como una lista de URI para las que se hace la declaración, incluyendo si los subdominios están incluidos en la declaración.</p>
+                            <p class="note">Las páginas web pueden describirse mediante una lista o mediante una expresión que describa todos los URI incluidos en la declaración.</p>
+                            <p class="note">Los productos basados en web que no tienen un URI antes de su instalación en el sitio web del cliente pueden tener una afirmación de que el producto cumpliría cuando esté instalado.</p>
+                        </li>
+                        <li>Una lista de las <strong>
+                                <a>tecnologías de contenido web</a>
+                                <a>de las que se depende</a></strong>.</li>
+                    </ol>
+                    <p class="note">Si se usa un logo de conformidad, constituiría una declaración y debe ir acompañado de los componentes requeridos de una declaración de conformidad enumerados anteriormente.</p>
+                </section>
+
+                <section id="conformance-optional">
+                    <h3>Componentes opcionales de una declaración de conformidad </h3>
+                    <p>Además de los componentes requeridos de una declaración de conformidad anteriores, considere proporcionar información adicional para ayudar a los usuarios. La información adicional recomendada incluye:</p>
+                    <ul>
+                        <li>Una lista de los criterios de conformidad más allá del nivel de conformidad declarado que se han cumplido. Esta información debe proporcionarse en una forma que los usuarios puedan usar, preferiblemente metadatos legibles por máquina.</li>
+                        <li>Una lista de las tecnologías específicas que están «<em>usadas pero que no son <a>de confianza</a></em>».</li>
+                        <li>Una lista de agentes de usuario, incluidas las tecnologías de apoyo que se usaron para probar el contenido.</li>
+                        <li>Una lista de características de accesibilidad específicas del contenido, proporcionadas en metadatos legibles por máquina.</li>
+                        <li>Información sobre cualquier paso adicional tomado que vaya más allá de los criterios de conformidad para mejorar la accesibilidad.</li>
+                        <li>Una versión en metadatos legibles por máquina de la lista de tecnologías específicas que son <a>de confianza</a>.</li>
+                        <li>Una versión en metadatos legibles por máquina de la declaración de conformidad.</li>
+                    </ul>
+
+                	<p class="note">Consulte <a href="https://www.w3.org/WAI/WCAG22/Understanding/conformance#conformance-claims">Comprender las declaraciones de conformidad</a> para más información y declaraciones de conformidad de ejemplo.</p>
+                	<p class="note">Consulte <a href="https://www.w3.org/WAI/WCAG22/Understanding/understanding-metadata">Comprender los metadatos</a> para más información sobre el uso de metadatos en las declaraciones de conformidad.</p>
+
+                </section>
+            </section>
+
+            <section id="conformance-partial">
+                <h2>Declaración de conformidad parcial - Contenido de terceros</h2>
+                <p>Las páginas web que posteriormente tendrán contenido adicional añadido pueden usar una «declaración de conformidad parcial». Por ejemplo, un programa de correo electrónico, un blog, un artículo que permite a los usuarios añadir comentarios, o aplicaciones que admiten contenido aportado por los usuarios. Otro ejemplo sería una página, como un portal o un sitio de noticias, compuesta de contenido agregado de múltiples contribuyentes, o sitios que insertan automáticamente contenido de otras fuentes con el tiempo, como cuando los anuncios se insertan dinámicamente.</p>
+                <p>En estos casos, no es posible saber en el momento de la publicación original cuál será el contenido no controlado de las páginas. Es importante señalar que el contenido no controlado también puede afectar a la accesibilidad del contenido controlado. Hay dos opciones disponibles:</p>
+                <ol>
+                    <li>
+                        <p>Puede hacerse una determinación de conformidad basada en el mejor conocimiento. Si una página de este tipo se supervisa y repara (el contenido no conforme se elimina o se lleva a la conformidad) dentro de dos días hábiles, entonces puede hacerse una determinación o declaración de conformidad, ya que, salvo los errores en contenido aportado externamente que se corrigen o eliminan cuando se encuentran, la página cumple. No puede hacerse ninguna declaración de conformidad si no es posible supervisar o corregir el contenido no conforme;</p>
+                        <p><strong>O</strong></p>
+                    </li>
+                    <li>
+                        <p>Puede hacerse una «declaración de conformidad parcial» que indique que la página no cumple, pero podría cumplir si se eliminasen ciertas partes. La forma de esa declaración sería: «Esta página no cumple, pero cumpliría con WCAG 2.2 en el nivel X si se eliminasen las siguientes partes de fuentes no controladas». Además, lo siguiente también sería cierto para el contenido no controlado que se describe en la declaración de conformidad parcial:</p>
+                        <ol>
+                            <li>No es contenido que esté bajo el control del autor.</li>
+                            <li>Se describe de una manera que los usuarios pueden identificar (por ejemplo, no pueden describirse como «todas las partes que no controlamos» a menos que estén claramente marcadas como tales).</li>
+                        </ol>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="conformance-partial-lang">
+                <h2>Declaración de conformidad parcial - Idioma</h2>
+                <p>Puede hacerse una «declaración de conformidad parcial debida al idioma» cuando la página no cumple, pero cumpliría si existiera <a>apoyo de la accesibilidad</a> para (todos) los idiomas usados en la página. La forma de esa declaración sería: «Esta página no cumple, pero cumpliría con WCAG 2.2 en el nivel X si existiera apoyo de la accesibilidad para los siguientes idiomas:»</p>
+            </section>
+
+            <section class="informative" id="privacy-summary">
+                <h2>Consideraciones de privacidad</h2>
+                <p>Los criterios de conformidad dentro de esta especificación para los que el Grupo de Trabajo ha identificado posibles implicaciones para la privacidad, ya sea porque proporcionan protecciones para los usuarios finales o porque es importante que los proveedores de sitios web los tengan en consideración al implementar características diseñadas para proteger la privacidad del usuario, se enumeran a continuación. Esta lista refleja la comprensión actual del Grupo de Trabajo, pero otros criterios de conformidad pueden tener implicaciones de privacidad que el Grupo de Trabajo desconoce en el momento de la publicación.</p>
+                <p>Los criterios de conformidad dentro de esta especificación que pueden relacionarse con la privacidad son:</p>
+                <ul>
+                    <li><a href="#timeouts">2.2.6 Tiempos de espera (AAA)</a></li>
+                    <li><a href="#redundant-entry">3.3.7 Entrada redundante (A)</a></li>
+                </ul>
+
+            </section>
+
+            <section class="informative" id="security-summary">
+                <h2>Consideraciones de seguridad</h2>
+                <p>Los criterios de conformidad dentro de esta especificación para los que el Grupo de Trabajo ha identificado posibles implicaciones para la seguridad, ya sea porque proporcionan protecciones para los usuarios finales o porque es importante que los proveedores de sitios web los tengan en consideración al implementar características diseñadas para proteger la seguridad del usuario, se enumeran a continuación. Esta lista refleja la comprensión actual del Grupo de Trabajo, pero otros criterios de conformidad pueden tener implicaciones de seguridad que el Grupo de Trabajo desconoce en el momento de la publicación.</p>
+                <p>Los criterios de conformidad dentro de esta especificación que pueden relacionarse con la seguridad son:</p>
+                <ul>
+                    <li><a href="#non-text-content">1.1.1 Contenido no textual (A)</a></li>
+                    <li><a href="#identify-input-purpose">1.3.5 Identificar el propósito de la entrada (AA)</a></li>
+                    <li><a href="#low-or-no-background-audio">1.4.7 Sonido de fondo bajo o ausente (AAA)</a></li>
+                    <li><a href="#timing-adjustable">2.2.1 Tiempo ajustable (A)</a></li>
+                    <li><a href="#re-authenticating">2.2.5 Re-autentificación (AAA)</a></li>
+                    <li><a href="#timeouts">2.2.6 Tiempos de espera (AAA)</a></li>
+                    <li><a href="#concurrent-input-mechanisms">2.5.6 Mecanismos de entrada concurrentes (AAA)</a></li>
+                    <li><a href="#error-suggestion">3.3.3 Sugerencias ante errores (AA)</a></li>
+                    <li><a href="#redundant-entry">3.3.7 Entrada redundante (A)</a></li>
+                    <li><a href="#accessible-authentication-minimum">3.3.8 Autenticación accesible (mínima) (AA)</a></li>
+                    <li><a href="#accessible-authentication-enhanced">3.3.9 Autenticación accesible (mejorada) (AAA)</a></li>
+                </ul>
+            </section>
+
+        </section>
+        <section id="glossary">
+            <h1>Glosario</h1>
+            <dl id="terms">
+
+                <dt data-include="terms/20/abbreviation.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/accessibility-supported.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/alternative-for-time-based-media.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/ambiguous-to-users-in-general.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/ascii-art.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/assistive-technology.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/audio.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/audio-description.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/audio-only.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/blinking.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/blocks-of-text.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/captcha.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/captions.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/changes-of-context.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/22/cognitive-function-test.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/conformance.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/conforming-alternate-version.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/content.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/context-sensitive-help.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/contrast-ratio.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/correct-reading-sequence.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/css-pixel.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/down-event.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/22/dragging-movement.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/emergency.html" data-include-replace="true"></dt>
+
+              	<dt data-include="terms/20/essential.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/extended-audio-description.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/flash.html" data-include-replace="true"></dt>
+
+            	<dt data-include="terms/22/focus-indicator.html" data-include-replace="true"></dt>
+
+            	<dt data-include="terms/20/functionality.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/general-flash-and-red-flash-thresholds.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/human-language.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/idiom.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/image-of-text.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/informative.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/input-error.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/jargon.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/keyboard-interface.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/keyboard-shortcut.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/label.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/large-scale.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/legal-commitments.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/link-purpose.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/live.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/lower-secondary-education-level.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/mechanism.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/media-alternative-for-text.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/motion-animation.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/22/minimum-bounding-box.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/name.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/navigated-sequentially.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/non-text-content.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/normative.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/on-a-full-screen-window.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/paused.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/22/perimeter.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/pointer-input.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/prerecorded.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/presentation.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/primary-education-level.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/process.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/programmatically-determined.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/programmatically-determined-link-context.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/programmatically-set.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/pure-decoration.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/real-time-event.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/region.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/relationships.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/relative-luminance.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/relied-upon.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/role.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/same-functionality.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/same-relative-order.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/satisfies-a-success-criterion.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/section.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/set-of-web-pages.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/sign-language.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/sign-language-interpretation.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/single-pointer.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/specific-sensory-experience.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/state.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/status-message.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/structure.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/style-property.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/supplemental-content.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/synchronized-media.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/target.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/technology.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/text.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/text-alternative.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/21/up-event.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/used-in-an-unusual-or-restricted-way.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/user-agent.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/user-controllable.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/user-interface-component.html" data-include-replace="true"></dt>
+
+            	<dt data-include="terms/21/user-inactivity.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/video.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/video-only.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/viewport.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/visually-customized.html" data-include-replace="true"></dt>
+
+                <dt data-include="terms/20/web-page.html" data-include-replace="true"></dt>
+
+            </dl>
+        </section>
+
+      <div data-include="input-purposes.html" data-include-replace="true"></div>
+
+    	<section class="appendix" id="changelog">
+    		<h2>Registro de cambios</h2>
+    		<p>Esta sección muestra los cambios sustanciales incorporados a WCAG 2.2 desde WCAG 2.1, así como los cambios hechos a 2.2 desde su publicación original el 05 de octubre de 2023. Las <a href="https://www.w3.org/WAI/WCAG21/errata/">correcciones de erratas a WCAG 2.1</a> también se han incorporado a WCAG 2.2.</p>
+    		<p>Está disponible el <a href="https://github.com/w3c/wcag/commits/main/guidelines">historial completo de commits de WCAG 2.2</a>.</p>
+    		<ul>
+    			<li>2020-03-30: Se añadió <a href="#accessible-authentication-minimum">Autenticación accesible (mínima)</a>.</li>
+    			<li>2020-05-27: Se añadió <q>Arrastre</q> (posteriormente renombrado <a href="#dragging-movements">Movimientos de arrastre</a>).</li>
+    			<li>2020-07-19: Se añadieron <q>Ayuda localizable</q> (posteriormente renombrada <a href="#consistent-help">Ayuda coherente</a>), <q>Espaciado del objetivo del puntero</q> (posteriormente renombrado <a href="#target-size-minimum">Tamaño del objetivo (mínimo)</a>) y <a href="#redundant-entry">Entrada redundante</a>.</li>
+    			<li>2020-08-04: Se añadió <q>Apariencia del foco (mínimo)</q> (posteriormente renombrada a <a href="#focus-appearance">Apariencia del foco</a>).</li>
+				<li>2021-09-21: Se añadió <q>Autenticación accesible (sin excepciones)</q> (posteriormente renombrada <a href="#accessible-authentication-enhanced">Autenticación accesible (mejorada)</a>.</li>
+				<li>2022-03-22: Se añadió <a href="#focus-not-obscured-minimum">Foco no ocultado (mínimo)</a>.</li>
+				<li>2022-05-30: Se añadió <a href="#focus-not-obscured-enhanced">Foco no ocultado (mejorado)</a>.</li>
+				<li>2023-06-05: Se añadieron las secciones de privacidad y seguridad dentro de la conformidad.</li>
+        <li>2024-12-12: Se republicó WCAG 2.2, incorporando las siguientes erratas:
+           <ul>
+              <li>se modificaron las definiciones de <a>puntero único</a>, <a>usado de una forma inusual o restringida</a>, <a>animación de movimiento</a> y <a>determinado programáticamente</a></li>
+              <li>se modificó el formato de las definiciones de <a>cambios de contexto</a>, <a>umbrales de destello general y de destello rojo</a>, <a>prueba de función cognitiva</a> y <a>estructura</a></li>
+              <li>se eliminó la definición obsoleta de <q>encierra</q></li>
+              <li>se corrigió un error tipográfico en la lista de <a href="#input-purposes">propósitos de entrada</a></li>
+              <li>se modificó el formato de Tamaño del objetivo (mínimo) y Autenticación accesible (mínima)</li>
+              <li>se modificó la presentación visual del contenido identificado como Nuevo</li>
+              <li>se modificó el lenguaje que cubre los dispositivos en el <a href="#abstract">Resumen</a></li>
+              <li>se hicieron cambios editoriales para mejorar el uso coherente de las definiciones en los criterios de conformidad</li>
+              <li>se hicieron cambios editoriales para mejorar el uso coherente de los términos <q>criterios de conformidad/criterio de conformidad</q>, <q>web</q>, <q>sitio web</q> y <q>página web</q></li>
+           </ul>
+        </li>
+    		</ul>
+    	</section>
+    	<section class="appendix informative section" id="acknowledgements">
+    		<h3>Agradecimientos</h3>
+    		<p>Puede encontrarse información adicional sobre la participación en el Grupo de Trabajo de Pautas de Accesibilidad (AG WG) en la <a href="https://www.w3.org/WAI/GL/">página de inicio del Grupo de Trabajo</a>.</p>
+    		<div data-include="../acknowledgements/ag-wg-active.html" data-include-replace="true"></div>
+    		<div data-include="../acknowledgements/ag-contributors.html" data-include-replace="true"></div>
+    		<div data-include="../acknowledgements/funders.html" data-include-replace="true"></div>
+    	</section>
+    </body>
+</html>

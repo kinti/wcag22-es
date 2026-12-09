@@ -1,28 +1,28 @@
 <section id="pointer-cancellation" class="sc">
    					
-   <h4>Cancelación do Punteiro</h4>
+   <h4>Cancelación del puntero</h4>
    					
    <p class="conformance-level">A</p>
    					
-   <p>Para a <a href="#dfn-functionality">funcionalidade</a> que pode operarse usando un <a href="#dfn-single-pointer">único punteiro</a>, cúmprese polo menos unha das seguintes condicións:</p>
+   <p>Para la <a>funcionalidad</a> que puede operarse usando un <a>puntero único</a>, se cumple al menos una de las siguientes condiciones:</p>
    					
    <dl>
    
-   <dt>Sen down-event</dt>
-     <dd>O <a href="#dfn-down-event">down-event</a> do punteiro non se usa para executar ningunha parte da función;</dd>
+   <dt>Sin evento de bajada</dt>
+     <dd>El <a>evento de bajada</a> del puntero no se usa para ejecutar ninguna parte de la función;</dd>
       						
-   <dt>Interromper ou Desfacer</dt>
-     <dd>A finalización da función prodúcese no <a href="#dfn-up-event">up-event</a>, e hai dispoñible un <a href="#dfn-mechanism">mecanismo</a> para interromper a función antes de que remate ou para desfacer a función despois de que remate;</dd>
+   <dt>Abortar o deshacer</dt>
+     <dd>La finalización de la función se produce en el <a>evento de subida</a>, y hay un <a>mecanismo</a> disponible para abortar la función antes de completarla o para deshacerla una vez completada;</dd>
       						
-   <dt>Reversión ao Soltar</dt>
-     <dd>O up-event invirte calquera resultado do down-event precedente;</dd>
+   <dt>Reversión en el evento de subida</dt>
+     <dd>El evento de subida revierte cualquier resultado del evento de bajada precedente;</dd>
       						
    <dt>Esencial</dt>
-     <dd>Completar a función no down-event é <a href="#dfn-essential">esencial</a>.</dd>
+     <dd>Completar la función en el evento de bajada es <a>esencial</a>.</dd>
       						
    </dl>
-   <p class="note">As funcións que emulan a pulsación dunha tecla de teclado ou de teclado numérico considéranse esenciais.</p>
+   <p class="note">Las funciones que emulan la pulsación de una tecla de teclado o de un teclado numérico se consideran esenciales.</p>
    					
-  <p class="note">Este requirimento aplícase ao contido web que interpreta accións do punteiro (é dicir, non se aplica ás accións requiridas para operar o axente de usuario ou a tecnoloxía de apoio).</p>
+  <p class="note">Este requisito se aplica al contenido web que interpreta acciones del puntero (es decir, no se aplica a las acciones requeridas para operar el agente de usuario o la tecnología de apoyo).</p>
 	
 </section>

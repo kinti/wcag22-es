@@ -1,22 +1,22 @@
 # Glosario EN → ES, referencia canónica del proyecto
 
-> **Sembrado inicial (2026-12-09), gemelo español de [`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl).** Cada
-> decisión nueva se añade aquí ANTES de entrar en un borrador; el QA de
-> coherencia grepea contra este fichero. La única fuente normativa y de
-> traducción es la original inglesa; el gallego (`docs/glosario-gl.md`, que
-> se conserva como referencia de método) NUNCA es fuente de traducción.
+> **Sembrado inicial (2026-12-09), gemelo español de [`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl).**
+> **Consolidado 2026-12-09** tras los lotes b1-b4 (sc/20-22), t1-t6 (terms/20-22) y la pasada de
+> consolidación: las columnas «ES (Sidar)» de las tablas de títulos y definiciones reflejan AHORA lo que
+> el árbol `work/guidelines` dice realmente (h4 reales y `<dt>` reales, extraídos mecánicamente), no la
+> propuesta semilla. Cada decisión nueva se añade aquí ANTES de entrar en un borrador; el QA de
+> coherencia grepea contra este fichero. La única fuente normativa y de traducción es la original
+> inglesa; el gallego (`docs/glosario-gl.md`, que se conserva como referencia de método) NUNCA es fuente
+> de traducción.
 >
 > **Semilla:** la referencia española 2.0 de **Fundación Sidar** (caché local
 > `docs/es-sidar/`, extraída con `tools/gen_es_cache.py`; material con
-> copyright propio, no se reparte). Sidar 2.0 no cubre 2.1/2.2: esas filas
-> quedan con celda **ES vacía** y columna **Propuesto** abierta.
+> copyright propio, no se reparte). El mapa Sidar (`es.json`, 61 entradas) cubre los SC 2.0; no cubre
+> 2.1/2.2 ni la voz «criterio»: esas filas quedan con ⚠️ y la forma en uso.
 >
-> Marcas: ✅ forma de trabajo fijada (semilla Sidar adoptada tal cual) ·
-> ⚠️ abierta a revisión. En filas ✅ la forma Sidar de la columna ES es LA QUE
-> SE USA (cerrada salvo nueva evidencia); en filas ⚠️ con ES escrita, esa
-> forma se usa mientras se decide; en filas ⚠️ con ES vacía, no hay forma
-> aún: proponerla en «Propuesto». Lo «Propuesto» nunca es decisión; solo
-> entra cuando se mueve a la columna ES con su marca.
+> Marcas: ✅ forma ratificada — el mapa Sidar respalda la forma en uso (recuento en la Nota) ·
+> ⚠️ abierta a revisión (la forma indicada «en uso» es la que dice el texto hoy). Lo «Propuesto» nunca
+> es decisión; solo entra cuando se mueve a la columna ES con su marca.
 
 Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 
@@ -30,6 +30,22 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
   los nombres de personas de `acknowledgements/` quedan intactos; palabras
   reservadas de ejemplos de código intactas; el atributo `role=` y sus
   valores ARIA no se traducen (ver fila *role*).
+- **Separador decimal: PUNTO** (no coma), igual que el EN; los numerales EN
+  permanecen byte-idénticos (regla de paridad numérica del checker). Decisión de
+  consolidación; los lotes t-batch la aplicaron así y sc/20-terms/20-21 se corrigieron
+  (1,5→1.5; 1,2/1,5→1.2/1.5; 0,0213→0.0213).
+
+## Decisiones de consolidación (2026-12-09, vinculantes hasta revisión humana)
+
+| EN | ES fijada | Evidencia |
+|---|---|---|
+| Success Criterion (SC) | **criterio de conformidad** | El mapa Sidar (`es.json`) no usa la palabra «criterio» (0); se aplica la primera opción por regla del proyecto y el dt Sidar «satisface un criterio de conformidad» ya estaba en el árbol. Unificado 64× («criterio(s) de éxito» 63 → conformidad; 1 «Criterio de Conformidad» normalizado). El gallego usa «criterio de éxito»: divergencia entre proyectos, no interna. |
+| prerecorded | **grabado** | Mapa Sidar: «grabad» ×17, «pregrabad» ×0. dt `dfn-prerecorded` «pregrabado»→«grabado»; «no está pregrabada»→«no está grabada» (real-time-event). Los títulos SC ya usaban «(grabado/grabada)». |
+| relied upon (technologies) | **de las que se depende (tecnologías)** | es.json silencio (0); primera opción por regla. dt `dfn-relied-upon` ya lo tenía; unificados los 2 enlaces inline («en las que se confía» en index.html:492; «no sean <a>imprescindibles</a>» en accessibility-supported). El «imprescindibles» sin enlace de la nota sigue siendo prosa normal («pueden ser imprescindibles»), no término. |
+| down-event / up-event | **evento de bajada / evento de subida** | es.json silencio; forma ya usada en 2.5.1/2.5.2 (4+3). dt de terms/21 fijado; también los `<a>` inline de dragging-movement. |
+| Reflow | **Reorganización** | Duda del lote b4 («Reajuste») resuelta por decisión de consolidación; h4 y prosa ya usaban «Reorganización» (1 forma, 0 variantes). |
+| Parsing (Obsolete and removed) | **Procesamiento (Obsoleto y eliminado)** | h4 de sc/20 corregido («Procesamiento» a secas) y mención del índice («4.1.1 Procesamiento») alineadas con el fragmento. |
+| Títulos: spine vs fragmento | **el fragmento manda** | 11 menciones del índice corregidas: Autenticación accesible (mínima)/(mejorada) ×5 + paréntesis sobrante (línea 791), Foco no ocultado (mínimo)/(mejorado) ×4. Concordancia de género según núcleo: (mínima)/(mejorada) para «autenticación» (f.), (mínimo)/(mejorado) para «tamaño/contraste» (m.). |
 
 ## Estructura y principios
 
@@ -38,12 +54,12 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 | Web Content Accessibility Guidelines (WCAG) | Pautas de Accesibilidad para el Contenido Web (WCAG) | ✅ |  | Título Sidar 2.0; el título EN completo queda con lang="en" en el disclaimer. |
 | guideline | pauta | ✅ |  | Sidar: «Pauta N.N». |
 | principle | principio | ✅ |  | Sidar: «Principio N». |
-| Success Criterion (SC) |  | ⚠️ | criterio de éxito (en uso en el andamiaje) | Sidar 2.0 no fija el término (los SC van por número+nombre). Coincide con la decisión validada del proyecto gallego (6-nov) y con el catalán autorizado («criteris d'èxit»). |
+| Success Criterion (SC) | criterio de conformidad | ⚠️ |  | es.json silencio (0 «criterio»); fijado por decisión de consolidación (ver tabla anterior). El dt Sidar «satisfies a success criterion» ya decía «criterio de conformidad». Paralelo GL «criterio de éxito»: divergencia entre proyectos. |
 | Level A / AA / AAA | Nivel A / AA / AAA | ✅ |  | «Level»→«Nivel» siempre; las letras quedan intactas. |
 | conformance | conformidad | ✅ |  |  |
-| conforms / meeting a SC | satisface / cumplir | ⚠️ |  | Sidar: «satisface un criterio de conformidad» (ver fila de término); GL: «cumpre/cumprir con». Decidir el par verbo-sustantivo. |
+| conforms / meeting a SC | satisface / cumplir | ⚠️ |  | Sidar: «satisface un criterio de conformidad»; el dt del árbol usa exactamente esa forma. |
 | requirement | requisito | ✅ |  | Sidar: «Requisitos de conformidad». |
-| conformance claim / statement | declaración / enunciado | ⚠️ |  | Sidar: «Declaraciones de conformidad» pero «Enunciado de conformidad parcial»; el andamiaje usa ambos igual que Sidar. Decidir si se unifica. |
+| conformance claim / statement | declaración / enunciado | ⚠️ |  | Sidar: «Declaraciones de conformidad» pero «Enunciado de conformidad parcial»; el árbol usa ambos igual que Sidar. Decidir si se unifica. |
 | advisory technique |  | ⚠️ | técnica consultiva (en uso en el andamiaje) | Coincide con GL. |
 | sufficient technique |  | ⚠️ | técnica suficiente (en uso en el andamiaje) |  |
 | failure (technique) |  | ⚠️ | fallo (en uso en el andamiaje: «fallos comunes documentados») | Alternativa: «error común»; GL: «fallo». |
@@ -59,68 +75,68 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 
 ## Actores y tecnología
 
-| EN | ES (Sidar) | | Propuesto | Nota |
+| EN | ES en uso (dt real) | | Propuesto | Nota |
 |---|---|---|---|---|
-| user agent | aplicaciones de usuario | ⚠️ |  | Ver fila de término; uso actual «agentes de usuario». El andamiaje sigue a Sidar. |
-| assistive technology (AT) | ayudas técnicas | ⚠️ |  | Ver fila de término; GL 24-nov: «tecnoloxía de apoio». |
-| author |  | ⚠️ | persona autora (en uso en el andamiaje) | Estilo inclusivo por decidir (ver fila «user»). |
+| user agent | agente de usuario | ⚠️ |  | Divergencia real: lotes usan «agente de usuario» (dt terms/20 y prosa); Sidar usó «aplicaciones de usuario» (es.json ×1, «agente de usuario» ×0). GL: «axente de usuario». Decidir. |
+| assistive technology (AT) | tecnología de apoyo | ⚠️ |  | dt terms/20 real. Sidar 1.4.4: «ayudas técnicas»; GL 24-nov: «tecnoloxía de apoio». ⚠️ confirmar cuál se canoniza. |
+| author |  | ⚠️ | autor (en uso; sc22: «usuario / autor», sin estilo inclusivo) | Estilo inclusivo por decidir (ver fila «user»). |
 | content | contenido | ✅ |  |  |
 | web page | página web | ✅ |  |  |
 | web site |  | ⚠️ | sitio web (candidata) | Sidar no lo glosa como término. |
 | set of web pages | conjunto de páginas web | ✅ |  |  |
-| programmatically determined | determinado por software | ⚠️ |  | Ver fila de término. |
-| accessibility-supported | compatible con la accesibilidad | ⚠️ |  | Ver fila de término. |
+| programmatically determined | determinado por software | ⚠️ |  | dt real añade «(determinable por software)», como Sidar. |
+| accessibility-supported | con apoyo de accesibilidad | ⚠️ |  | dt real usa la decisión GL 24-nov; Sidar decía «compatible con la accesibilidad» (es.json 0 para la forma en uso). Decidir. |
 | platform |  | ⚠️ | plataforma (candidata) |  |
-| technology (web technology) | tecnología | ✅ |  |  |
-| user |  | ⚠️ | usuario / persona usuaria | El andamiaje sigue a Sidar («usuarios») en el discurso general y usa «personas autoras» para authors; el proyecto gallego dejó abierto usuario/usuaria. Decidir estilo único. |
+| technology (web technology) | tecnología | ✅ |  | dt «tecnología (contenido web)», como Sidar. |
+| user | usuario / autora | ⚠️ |  | sc22: Sidar «usuario» ×23, «usuaria» ×0; el árbol usa «usuario» en general y formas fem. puntuales («autora»). Decidir estilo único. |
 | disability |  | ⚠️ | discapacidad (candidata) |  |
 
 ## Contenidos y medios (términos transversales)
 
-| EN | ES (Sidar) | | Propuesto | Nota |
+| EN | ES en uso (dt real) | | Propuesto | Nota |
 |---|---|---|---|---|
-| text alternative | alternativa textual | ✅ |  |  |
+| text alternative | alternativa de texto | ⚠️ | alternativa textual | dt real diverge de Sidar («alternativa textual»). Decidir. |
 | non-text content | contenido no textual | ✅ |  |  |
-| time-based media | medios tempodependientes | ⚠️ |  | Alineado con Sidar (GL también se alineó). Alternativa: «medios dependientes del tiempo». |
-| audio-only / video-only | sólo audio / sólo vídeo | ⚠️ |  | Actualizar «sólo»→«solo» (ortografía vigente). |
-| captions | subtítulos (para sordos) | ⚠️ | subtítulos | Valorar si «(para sordos)» sobra. |
-| audio description | audiodescripción | ✅ |  |  |
+| time-based media | medios basados en tiempo | ⚠️ |  | dt real diverge de Sidar «medios tempodependientes» (es.json ×3). Decidir. |
+| audio-only / video-only | sólo audio / sólo vídeo | ✅ |  | es.json respalda «sólo» con tilde (×5/×3), estilo Sidar (t1 la aplicó). |
+| captions | subtítulos | ⚠️ |  | dt real: «subtítulos» (es.json ×5); en el cuerpo del término se conserva «captions»/«subtitles» EN entre «» (t1: ambos traducen igual). Decidir si se simplifica. |
+| audio description | audiodescripción | ✅ |  | es.json ×7. |
 | transcript |  | ⚠️ | transcripción (candidata) |  |
 | data table |  | ⚠️ | tabla de datos (candidata) |  |
 | link |  | ⚠️ | enlace (candidata) | Sidar usa «enlace» en «propósito del enlace», «contexto del enlace…». |
 | label | etiqueta | ✅ |  |  |
 | error |  | ⚠️ | error (candidata) |  |
-| heading |  | ⚠️ | encabezado (candidata) | Sidar SC 2.4.6: «Encabezados y etiquetas»; GL dejó abierto encabezado/cabeceira. |
+| heading |  | ⚠️ | encabezado (candidata) | Sidar SC 2.4.6: «Encabezados y etiquetas». |
 | keyboard interface | interfaz de teclado | ✅ |  |  |
-| keyboard shortcut |  | ⚠️ | atajo de teclado (candidata) | 2.1; SC 2.1.4 candidata «Atajos de teclas de caracteres». |
-| focus | foco | ✅ |  | Atestiguado en títulos Sidar (2.4.7 «Foco visible», 2.4.3 «Orden del foco», 2.1.2 «Sin trampas para el foco del teclado»). |
-| focus indicator |  | ⚠️ | indicador de foco (candidata) | 2.2. |
-| pointer |  | ⚠️ | puntero (candidata) | 2.1; SC candidatas «Gestos de puntero», «Cancelación del puntero», «puntero único». |
-| dragging movement |  | ⚠️ | movimiento de arrastre (en uso en el andamiaje) | 2.2. |
-| target (pointer) |  | ⚠️ | objetivo (en uso en el andamiaje) | GL 6-nov descartó «diana» y fijó «obxectivo»; 2.5.5/2.5.8 candidatas «Tamaño del objetivo». |
-| minimum bounding box |  | ⚠️ | caja delimitadora mínima (candidata) | 2.2. |
-| perimeter |  | ⚠️ | perímetro (candidata) | 2.2. |
-| cognitive function test |  | ⚠️ | prueba de función cognitiva (en uso en el andamiaje) | 2.2. |
+| keyboard shortcut | atajo de teclado | ⚠️ |  | SC 2.1.4: «Atajos de teclas de caracteres» (b4). |
+| focus | foco | ✅ |  | Títulos Sidar 2.4.7/2.4.3/2.1.2. |
+| focus indicator | indicador de foco | ⚠️ |  | dt terms/22 real; sc22 lo tomó del término 2.1 del GL. |
+| pointer |  | ⚠️ | puntero (en uso) | sc22: «Gestos del puntero» (h4 real), «Cancelación del puntero», «puntero único». |
+| dragging movement | movimiento de arrastre | ⚠️ |  | dt terms/22 real, igual que GL. |
+| target (pointer) | objetivo | ⚠️ |  | dt terms/21 real («objetivo»); GL 6-nov descartó «diana». |
+| minimum bounding box | caja delimitadora mínima | ⚠️ |  | dt terms/22 real (data-lt EN intacto). |
+| perimeter | perímetro | ⚠️ |  | dt terms/22 real. |
+| cognitive function test | prueba de función cognitiva | ⚠️ |  | dt terms/22 real (sc22: igual que GL; rompecabezas, contraseña). |
 | session |  | ⚠️ | sesión (candidata) |  |
-| relative luminance | luminosidad relativa | ⚠️ | luminancia relativa | La calculadora y el uso técnico actual dicen «luminancia» (GL la usó). Decidir. |
-| contrast ratio | relación de contraste | ⚠️ | ratio de contraste | GL 24-nov: «ratio de contraste». Decidir. |
-| CSS pixels |  | ⚠️ | píxeles CSS | 2.1; ¿«CSS pixels» con lang="en"? Confirmar convención (GL dejó la duda abierta). |
-| viewport | vista | ⚠️ | viewport (sin traducir) | GL mantuvo «viewport» como término definido y en la nota de 1.4.10. Decidir. |
+| relative luminance | luminancia relativa | ⚠️ |  | dt real y calculadora usan «luminancia»; Sidar «luminosidad» (es.json 0). Decidir. |
+| contrast ratio | relación de contraste | ⚠️ |  | dt real y sc22; es.json la respalda (×2). GL 24-nov: «ratio». Divergencia entre proyectos; ⚠️ hasta decisión conjunta. |
+| CSS pixels | píxel CSS | ⚠️ |  | dt terms/21 real. Confirmar convención lang="en" para «CSS». |
+| viewport | viewport (sin traducir) | ⚠️ |  | Préstamo mantenido (t1: uso Sidar; sc22: ninguno de los 9 SC nuevos lo contiene). dt real: «viewport». Decidir. |
 | zoom |  | ⚠️ | zoom (candidata) |  |
-| orientation |  | ⚠️ | orientación (candidata) | 2.1. |
-| input purpose |  | ⚠️ | propósito de la entrada (en uso en el andamiaje) | Coherente con Sidar «propósito del enlace»; GL usó «finalidade da entrada». Decidir. |
-| consistent help |  | ⚠️ | ayuda coherente (en uso en el andamiaje) | 2.2. |
-| redundant entry |  | ⚠️ | entrada redundante (en uso en el andamiaje) | 2.2. |
-| accessible authentication |  | ⚠️ | autenticación accesible (en uso en el andamiaje) | 2.2. |
-| language of a page | idioma | ⚠️ | idioma de la página | Sidar SC 3.1.1 «Idioma de la página»; Sidar mezcla «idioma» y «lenguaje» (sección «…parcial - Lenguaje»). Decidir. |
+| orientation | orientación | ⚠️ |  | h4 real 1.3.4. |
+| input purpose | propósito de la entrada | ⚠️ |  | h4 real 1.3.5 «Identificar el propósito de la entrada» (sentence case). Coherente con Sidar «propósito del enlace». |
+| consistent help | ayuda coherente | ⚠️ |  | h4 real 3.2.6; sc22: familia «coherent»→«coherente» (diverge del GL «consistente»). |
+| redundant entry | entrada redundante | ⚠️ |  | h4 real 3.3.7. |
+| accessible authentication | autenticación accesible | ⚠️ |  | h4 reales: (mínima)/(mejorada) — concordancia con núcleo femenino (sc22/b4). |
+| language of a page | idioma | ⚠️ | idioma de la página | Sidar SC 3.1.1 «Idioma de la página»; mezcla idioma/lenguaje. Decidir. |
 
 ## Cadena UI de fixup.js (las únicas 3 cadenas)
 
 | EN | ES | | Propuesto | Nota |
 |---|---|---|---|---|
-| Collapse Sidebar | | ⚠️ | | Referencia GL: «Contraer/Despregar a barra lateral», «Ir ao índice de contidos». |
-| Pop Out Sidebar | | ⚠️ | | Referencia GL: «Contraer/Despregar a barra lateral», «Ir ao índice de contidos». |
-| Jump to Table of Contents | | ⚠️ | | Referencia GL: «Contraer/Despregar a barra lateral», «Ir ao índice de contidos». |
+| Collapse Sidebar | | ⚠️ | | Sin traducir aún en ES. Referencia GL: «Contraer/Despregar a barra lateral». |
+| Pop Out Sidebar | | ⚠️ | | Sin traducir aún en ES. |
+| Jump to Table of Contents | | ⚠️ | | Sin traducir aún en ES. |
 
 ## Cadena UI del export (paso 5)
 
@@ -133,15 +149,15 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 | Table of Contents | | ⚠️ | Índice de contenidos | Candidata, sin decidir. |
 | Example / Example N (marcador de sección) | | ⚠️ | Ejemplo / Ejemplo N | Candidata, sin decidir. |
 | Note / Note N (generado por ReSpec) | | ⚠️ | Nota / Nota N | Candidata, sin decidir. |
-| Success Criterion N (secno generado) | | ⚠️ | Criterio de Éxito N (el andamiaje ya usa «Criterios de Éxito» en prosa) | Candidata, sin decidir. |
+| Success Criterion N (secno generado) | | ⚠️ | Criterio de conformidad N | Etiqueta fijada en la consolidación (coherente con la prosa); pendiente de generar el export ES (`make_export.py` aún inyecta «Criterio de Éxito» para GL). |
 | definition / Activate to close this dialog | | ⚠️ | definición / Activar para cerrar este diálogo | Candidata, sin decidir. |
 | New (clase change, sólo 2.2) | | ⚠️ | Nuevo | Candidata, sin decidir. |
 
-## Criterios de éxito (títulos EN → ES)
+## Criterios de conformidad (títulos EN → ES)
 
-### Criterios de éxito WCAG 2.0 (base Sidar): `guidelines/sc/20` (61 fragmentos)
+### SC WCAG 2.0 (base Sidar): `guidelines/sc/20` (61 fragmentos)
 
-| SC | EN | ES (Sidar) | | Propuesto | Nota |
+| SC | EN | ES (h4 real) | | Propuesto | Nota |
 |---|---|---|---|---|---|
 | 3.1.4 | Abbreviations | Abreviaturas | ✅ |  |  |
 | 1.4.2 | Audio Control | Control del audio | ✅ |  |  |
@@ -160,7 +176,7 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 | 3.3.1 | Error Identification | Identificación de errores | ✅ |  |  |
 | 3.3.6 | Error Prevention (All) | Prevención de errores (todos) | ✅ |  |  |
 | 3.3.4 | Error Prevention (Legal, Financial, Data) | Prevención de errores (legales, financieros, datos) | ✅ |  |  |
-| 3.3.3 | Error Suggestion | Sugerencias ante errores | ⚠️ |  | Sidar usa plural «Sugerencias ante errores»; GL: singular «Suxestión de Erro». Decidir. |
+| 3.3.3 | Error Suggestion | Sugerencias ante errores | ⚠️ |  | Sidar usa plural; GL: singular. Decidir. |
 | 1.2.7 | Extended Audio Description (Prerecorded) | Audiodescripción ampliada (grabada) | ✅ |  |  |
 | 2.4.3 | Focus Order | Orden del foco | ✅ |  |  |
 | 2.4.7 | Focus Visible | Foco visible | ✅ |  |  |
@@ -182,17 +198,17 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 | 1.3.2 | Meaningful Sequence | Secuencia significativa | ✅ |  |  |
 | 1.2.8 | Media Alternative (Prerecorded) | Medio alternativo (grabado) | ✅ |  |  |
 | 2.4.5 | Multiple Ways | Múltiples vías | ✅ |  |  |
-| 4.1.2 | Name, Role, Value | Nombre, función, valor | ⚠️ |  | Sidar usa «función» por role (ver fila de término); GL 24-nov decidió «rol». |
-| 2.1.2 | No Keyboard Trap | Sin trampas para el foco del teclado | ⚠️ |  | GL 6-nov eligió «Sin Trampa de Teclado»; Sidar es más literal. Decidir. |
+| 4.1.2 | Name, Role, Value | Nombre, función, valor | ⚠️ |  | «función» por role; es.json ×3; GL 24-nov decidió «rol». Divergencia entre proyectos. |
+| 2.1.2 | No Keyboard Trap | Sin trampas para el foco del teclado | ⚠️ |  | GL 6-nov eligió «Sin Trampa de Teclado»; Sidar más literal. Decidir. |
 | 2.2.3 | No Timing | Sin tiempo | ✅ |  |  |
 | 1.1.1 | Non-text Content | Contenido no textual | ✅ |  |  |
 | 3.2.1 | On Focus | Al recibir el foco | ✅ |  |  |
 | 3.2.2 | On Input | Al recibir entradas | ✅ |  |  |
-| 2.4.2 | Page Titled | Titulado de páginas | ⚠️ |  | «Titulado de páginas» es forzado; propuesto «Páginas con título» (GL: «Páxina con título»). |
-| 4.1.1 | Parsing (Obsolete and removed) | Procesamiento | ⚠️ |  | Obsoleto y retirado; se traduce igualmente. GL: «Análise»; Sidar: «Procesamiento». Decidir. |
-| 2.2.2 | Pause, Stop, Hide | Poner en pausa, detener, ocultar | ⚠️ |  | GL: «Pausar, Deter, Ocultar»; Sidar: «Poner en pausa…». Decidir. |
+| 2.4.2 | Page Titled | Titulado de páginas | ⚠️ |  | Forzado; propuesto «Páginas con título». |
+| 4.1.1 | Parsing (Obsolete and removed) | Procesamiento (Obsoleto y eliminado) | ⚠️ |  | h4 corregido en la consolidación (era «Procesamiento» a secas); el índice alineado. GL: «Análise». Decidir definitivo. |
+| 2.2.2 | Pause, Stop, Hide | Poner en pausa, detener, ocultar | ⚠️ |  | GL: «Pausar, Deter, Ocultar». Decidir. |
 | 3.1.6 | Pronunciation | Pronunciación | ✅ |  |  |
-| 2.2.5 | Re-authenticating | Re-autentificación | ⚠️ |  | Ortografía vigente: «Reautenticación» (GL usó esa forma); Sidar: «Re-autentificación». |
+| 2.2.5 | Re-authenticating | Re-autentificación | ⚠️ |  | Ortografía vigente: «Reautenticación» (GL usó esa forma). Decidir. |
 | 3.1.5 | Reading Level | Nivel de lectura | ✅ |  |  |
 | 1.4.4 | Resize Text | Cambio de tamaño del texto | ✅ |  |  |
 | 2.4.10 | Section Headings | Encabezados de sección | ✅ |  |  |
@@ -200,172 +216,182 @@ Reglas duras que este glosario también fija (heredadas del proyecto fuente):
 | 1.2.6 | Sign Language (Prerecorded) | Lengua de señas (grabado) | ✅ |  |  |
 | 2.3.1 | Three Flashes or Below Threshold | Umbral de tres destellos o menos | ✅ |  |  |
 | 2.3.2 | Three Flashes | Tres destellos | ✅ |  |  |
-| 2.2.1 | Timing Adjustable | Tiempo ajustable | ⚠️ |  | GL: «Temporización Axustable»; Sidar: «Tiempo ajustable». Decidir. |
+| 2.2.1 | Timing Adjustable | Tiempo ajustable | ✅ |  |  |
 | 3.1.3 | Unusual Words | Palabras inusuales | ✅ |  |  |
 | 1.4.1 | Use of Color | Uso del color | ✅ |  |  |
 | 1.4.8 | Visual Presentation | Presentación visual | ✅ |  |  |
 
-### Criterios de éxito añadidos en 2.1: `guidelines/sc/21` (18 fragmentos)
+### SC añadidos en 2.1: `guidelines/sc/21` (18 fragmentos)
 
-| SC | EN | ES (Sidar) | | Propuesto | Nota |
+| SC | EN | ES (h4 real) | | Propuesto | Nota |
 |---|---|---|---|---|---|
-| 2.3.3 | Animation from Interactions |  | ⚠️ | Animación de las interacciones (candidata) |  |
-| — | Change of Content |  | ⚠️ |  | Fragmento sin SC asociado en wcag.json (residuo del fuente w3c); se lista como en el checklist. |
-| 2.1.4 | Character Key Shortcuts |  | ⚠️ | Atajos de teclas de caracteres (candidata) |  |
-| 2.5.6 | Concurrent Input Mechanisms |  | ⚠️ | Mecanismos de Entrada Simultánea (en uso en el andamiaje) |  |
-| 1.4.13 | Content on Hover or Focus |  | ⚠️ | Contenido al pasar el puntero o recibir el foco (candidata) |  |
-| 1.3.5 | Identify Input Purpose |  | ⚠️ | Identificar el Propósito de la Entrada (en uso en el andamiaje) |  |
-| 1.3.6 | Identify Purpose |  | ⚠️ | Identificar el propósito (candidata) |  |
-| 2.5.3 | Label in Name |  | ⚠️ | Etiqueta en el nombre (candidata) |  |
-| 2.5.4 | Motion Actuation |  | ⚠️ | Activación por movimiento (candidata) |  |
-| 1.4.11 | Non-text Contrast |  | ⚠️ | Contraste de elementos no textuales (candidata) |  |
-| 1.3.4 | Orientation |  | ⚠️ | Orientación (candidata) |  |
-| 2.5.2 | Pointer Cancellation |  | ⚠️ | Cancelación del puntero (candidata) |  |
-| 2.5.1 | Pointer Gestures |  | ⚠️ | Gestos de puntero (candidata) |  |
-| 1.4.10 | Reflow |  | ⚠️ | Reajuste (candidata) |  |
-| 4.1.3 | Status Messages |  | ⚠️ | Mensajes de estado (candidata) |  |
-| 2.5.5 | Target Size (Enhanced) |  | ⚠️ | Tamaño del objetivo (Mejorado) (candidata) |  |
-| 1.4.12 | Text Spacing |  | ⚠️ | Espaciado del texto (candidata) |  |
-| 2.2.6 | Timeouts |  | ⚠️ | Tiempos Límite (en uso en el andamiaje) |  |
+| 2.3.3 | Animation from Interactions | Animación a partir de las interacciones | ⚠️ |  | h4 real (b1-b4, sentence case Sidar). |
+| — | Change of Content | Cambio de contenido | ⚠️ |  | Fragmento sin SC en wcag.json (residuo del fuente w3c). |
+| 2.1.4 | Character Key Shortcuts | Atajos de teclas de caracteres | ⚠️ |  | h4 real (b4). |
+| 2.5.6 | Concurrent Input Mechanisms | Mecanismos de entrada concurrentes | ⚠️ |  | h4 real; alternativa b4: «simultáneos». Descartado «Entrada Simultánea» de la semilla. |
+| 1.4.13 | Content on Hover or Focus | Contenido al pasar el puntero o al enfocar | ⚠️ |  | h4 real; dt Hoverable «Permite el hover», préstamo «hover» (b4). |
+| 1.3.5 | Identify Input Purpose | Identificar el propósito de la entrada | ⚠️ |  | h4 real (sentence case). |
+| 1.3.6 | Identify Purpose | Identificar el propósito | ⚠️ |  | h4 real. |
+| 2.5.3 | Label in Name | Etiqueta en el nombre | ⚠️ |  | h4 real. |
+| 2.5.4 | Motion Actuation | Activación por movimiento | ⚠️ |  | h4 real. |
+| 1.4.11 | Non-text Contrast | Contraste sin texto | ⚠️ |  | h4 real; la semilla proponía «Contraste de elementos no textuales». Decidir definitivo. |
+| 1.3.4 | Orientation | Orientación | ⚠️ |  | h4 real. |
+| 2.5.2 | Pointer Cancellation | Cancelación del puntero | ⚠️ |  | h4 real. |
+| 2.5.1 | Pointer Gestures | Gestos del puntero | ⚠️ |  | h4 real. |
+| 1.4.10 | Reflow | Reorganización | ⚠️ |  | Fijado en consolidación (duda b4 «Reajuste» descartada). |
+| 4.1.3 | Status Messages | Mensajes de estado | ⚠️ |  | h4 real. |
+| 2.5.5 | Target Size (Enhanced) | Tamaño del objetivo (mejorado) | ⚠️ |  | h4 real; género con el núcleo «tamaño» (m.), no con el ejemplo (mejorada) (b4). |
+| 1.4.12 | Text Spacing | Espaciado del texto | ⚠️ |  | h4 real. |
+| 2.2.6 | Timeouts | Tiempos de espera | ⚠️ |  | h4 real; descartado «Tiempos Límite» de la semilla. |
 
-### Criterios de éxito añadidos en 2.2: `guidelines/sc/22` (9 fragmentos)
+### SC añadidos en 2.2: `guidelines/sc/22` (9 fragmentos)
 
-| SC | EN | ES (Sidar) | | Propuesto | Nota |
+| SC | EN | ES (h4 real) | | Propuesto | Nota |
 |---|---|---|---|---|---|
-| 3.3.9 | Accessible Authentication (Enhanced) |  | ⚠️ | Autenticación accesible (Mejorado) (en uso en el andamiaje) |  |
-| 3.3.8 | Accessible Authentication (Minimum) |  | ⚠️ | Autenticación accesible (Mínimo) (en uso en el andamiaje) |  |
-| 3.2.6 | Consistent Help |  | ⚠️ | Ayuda coherente (en uso en el andamiaje) |  |
-| 2.5.7 | Dragging Movements |  | ⚠️ | Movimientos de arrastre (en uso en el andamiaje) |  |
-| 2.4.13 | Focus Appearance |  | ⚠️ | Apariencia del foco (en uso en el andamiaje) |  |
-| 2.4.12 | Focus Not Obscured (Enhanced) |  | ⚠️ | Foco no oculto (Mejorado) (en uso en el andamiaje) |  |
-| 2.4.11 | Focus Not Obscured (Minimum) |  | ⚠️ | Foco no oculto (Mínimo) (en uso en el andamiaje) |  |
-| 3.3.7 | Redundant Entry |  | ⚠️ | Entrada redundante (en uso en el andamiaje) |  |
-| 2.5.8 | Target Size (Minimum) |  | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
+| 3.3.9 | Accessible Authentication (Enhanced) | Autenticación accesible (mejorada) | ⚠️ |  | h4 real; índice alineado en la consolidación. |
+| 3.3.8 | Accessible Authentication (Minimum) | Autenticación accesible (mínima) | ⚠️ |  | h4 real; índice alineado (incluido el paréntesis sobrante de la línea 791). |
+| 3.2.6 | Consistent Help | Ayuda coherente | ⚠️ |  | h4 real; familia «coherente» (sc22). |
+| 2.5.7 | Dragging Movements | Movimientos de arrastre | ⚠️ |  | h4 real. |
+| 2.4.13 | Focus Appearance | Apariencia del foco | ⚠️ |  | h4 real. |
+| 2.4.12 | Focus Not Obscured (Enhanced) | Foco no ocultado (mejorado) | ⚠️ |  | h4 real; «ocultado» (matiz de agencia, sc22); índice corregido («El foco no está oculto» descartado). |
+| 2.4.11 | Focus Not Obscured (Minimum) | Foco no ocultado (mínimo) | ⚠️ |  | h4 real; índice corregido. |
+| 3.3.7 | Redundant Entry | Entrada redundante | ⚠️ |  | h4 real. |
+| 2.5.8 | Target Size (Minimum) | Tamaño del objetivo (mínimo) | ⚠️ |  | h4 real. |
 
 ## Definiciones (términos EN → ES)
 
 ### Definiciones WCAG 2.0 (base Sidar): `guidelines/terms/20` (83 fragmentos)
 
-| EN | ES (Sidar) | | Propuesto | Nota |
+| EN | ES (dt real) | | Propuesto | Nota |
 |---|---|---|---|---|
-| abbreviation | abreviaturas | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar la usa también como título de SC 3.1.4. |
-| accessibility supported | compatible con la accesibilidad | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Uso posterior: «con soporte de accesibilidad»; GL: «compatibilidade coas tecnoloxías de apoio». |
-| alternative for time-based media | alternativa para los medios tempodependientes | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | «tempodependiente» es calco de Sidar; alternativa «medios dependientes del tiempo». |
-| ambiguous to users in general | ambiguo para los usuarios en general | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| ASCII art | arte ASCII | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| assistive technology | ayudas técnicas | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Uso actual mayoritario: «tecnologías de ayuda/asistencia/apoyo» (GL 24-nov: «tecnoloxía de apoio»). Decidir. |
-| audio description | audiodescripción | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| audio-only | sólo audio | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Actualizar «sólo»→«solo» (ortografía vigente; Sidar es de 2009). |
-| audio | audio | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| blinking | parpadeo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| blocks of text | bloques de texto | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| CAPTCHA | CAPTCHA | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| captions | subtítulos (para sordos) | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Valorar si «(para sordos)» sobra en 2.2 (GL: «subtítulos»). |
-| changes of context | cambios en el contexto | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa moderna: «cambios de contexto» (usada en GL). |
-| conformance | conformidad | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| conforming alternate version | versión alternativa conforme | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| content | contenido | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar glosa «contenido (contenido Web)». |
-| context-sensitive help | ayuda dependiente del contexto | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa: «ayuda sensible al contexto» (usada en GL). |
-| contrast ratio | relación de contraste | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL 24-nov: «ratio de contraste». Decidir entre «relación» y «ratio». |
-| correct reading sequence | secuencia correcta de lectura | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| emergency | emergencia | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| essential | esencial | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| extended audio description | audiodescripción ampliada | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| flash | destello | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL mantuvo «flash» (plural «flashes», decisión 24-nov). «Destello» arrastra 1.2.x/2.3.x completos. Decidir. |
-| functionality | funcionalidad | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| general flash and red flash thresholds | umbral de destello general y de destello rojo | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Plural en títulos: «umbrales…». Ligado a la decisión flash/destello. |
-| human language | idioma | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa: «lenguaje humano». Ligado a language of a page. |
-| idiom | expresión idiomática | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| image of text | imágenes de texto | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar en plural; EN es singular «image of text». Decidir concordancia. |
-| informative | informativo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| input error | error en la entrada de datos | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa más corta: «error de entrada» (usada en GL). |
-| jargon | jerga | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| keyboard interface | interfaz de teclado | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | MouseKeys y valores de teclado quedan en inglés. |
-| label | etiqueta | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| large scale | gran tamaño (texto) | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL tanda 1: «a gran escala» / «Texto Grande». Decidir. |
-| legal commitments | compromisos legales | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| link purpose | propósito del enlace | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| live | en directo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| lower secondary education level | nivel mínimo de educación secundaria | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Literal EN: «nivel de educación secundaria inferior» (usado en GL). |
-| mechanism | mecanismo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| media alternative for text | contenido multimedia alternativo al texto | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| name | nombre | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| navigated sequentially | navegada secuencialmente | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| non-text content | contenido no textual | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| normative | normativo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| on a full-screen window | en una ventana a pantalla completa | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| paused | pausar | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar usa infinitivo; EN es participio «paused» («en pausa»/«pausado»). Decidir. |
-| prerecorded | grabado | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar usa «(grabado)» en títulos SC; valorar «grabado previamente» o mantener el estilo Sidar. |
-| presentation | presentación | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| primary education level | nivel de educación primario | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa: «nivel de educación primaria». |
-| process | proceso | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| programmatically determined link context | contexto del enlace determinado por software | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Ligado a programmatically determined. |
-| programmatically determined | determinado por software | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Uso actual: «determinado programáticamente/por código» (GL: «determinado programaticamente»). Sidar añade «(determinable por software)». Decidir. |
-| programmatically set | especificado por software | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL: «establecido programaticamente». Ligado a programmatically determined. |
-| pure decoration | simple decoración | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa: «decoración pura» (usada en GL). |
-| real-time event | evento en tiempo real | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| relationships | relaciones | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| relative luminance | luminosidad relativa | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Uso técnico actual: «luminancia relativa» (GL la usó; también la calculadora relative-luminance.html). Decidir. |
-| relied upon | de la que se depende | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar: «de la que se depende (tecnología)». GL: «basearse en». Decidir. |
-| role | función | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL 24-nov: «rol» (título 4.1.2 y definición); en código role= no se traduce. Decidir. |
-| same functionality | misma funcionalidad | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| same relative order | mismo orden relativo | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| satisfies a success criterion | satisface un criterio de conformidad | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar llama «criterio de conformidad» al SC; el proyecto usa «criterio de éxito». Decidir y alinear. |
-| section | sección | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| set of web pages | conjunto de páginas web | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Término 2.1 en el repositorio, pero Sidar 2.0 ya lo emplea. |
-| sign language interpretation | interpretación en lengua de señas | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Ligado a sign language. |
-| sign language | lengua de señas | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | España también usa «lengua de signos». Decidir. |
-| specific sensory experience | experiencia sensorial específica | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| structure | estructura | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| supplemental content | contenido suplementario | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Alternativa: «contenido complementario» (usada en GL). |
-| synchronized media | multimedia sincronizado | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL: «medios sincronizados». Decidir. |
-| technology | tecnología | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar glosa «tecnología (contenido web)». |
-| text alternative | alternativa textual | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| text | texto | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| used in an unusual or restricted way | usadas de modo inusual o restringido | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar en plural; EN singular «used…». Ajustar concordancia al aplicarla. |
-| user agent | aplicaciones de usuario | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Uso actual mayoritario: «agentes de usuario» (GL: «axente de usuario»). Decidir. |
-| user-controllable | controlables por el usuario | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Sidar en plural; EN singular. Ajustar concordancia al aplicarla. |
-| user interface component | componente de la interfaz de usuario | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| video-only | sólo vídeo | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | Actualizar «sólo»→«solo» (ortografía vigente). |
-| video | vídeo | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | «vídeo» (España) vs «video» (América); decidir convención para toda la traducción. |
-| viewport | vista | ⚠️ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) | GL mantuvo «viewport» sin traducir (término definido y nota de 1.4.10). Decidir. |
-| visually customized | visualmente configurable | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
-| web page | página web | ✅ | Tamaño del objetivo (Mínimo) (en uso en el andamiaje) |  |
+| abbreviation | abreviatura | ✅ |  | dt real en singular (Sidar «abreviaturas»); title de SC 3.1.4 «Abreviaturas». |
+| accessibility supported | con apoyo de accesibilidad | ⚠️ |  | Decisión GL 24-nov; Sidar: «compatible con la accesibilidad». Decidir. |
+| alternative for time-based media | alternativa para los medios basados en tiempo | ⚠️ |  | dt real diverge de Sidar «tempodependientes» (es.json ×3). Decidir. |
+| ambiguous to users in general | ambiguo para los usuarios en general | ✅ |  |  |
+| ASCII art | arte ASCII | ✅ |  |  |
+| assistive technology (as used in this document) | tecnología de apoyo (tal como se usa en este documento) | ⚠️ |  | dt real (decisión GL 24-nov); Sidar: «ayudas técnicas». Decidir. |
+| audio description | audiodescripción | ✅ |  | es.json ×7. |
+| audio-only | sólo audio | ✅ |  | es.json respalda «sólo» con tilde (×5). |
+| audio | audio | ✅ |  |  |
+| blinking | parpadeo | ✅ |  |  |
+| blocks of text | bloques de texto | ✅ |  |  |
+| CAPTCHA | CAPTCHA | ✅ |  |  |
+| captions | subtítulos | ⚠️ |  | Cuerpo del término mantiene «captions»/«subtitles» EN entre «» (t1). Decidir. |
+| changes of context | cambios de contexto | ✅ |  | dt real = forma moderna (GL); Sidar: «cambios en el contexto». |
+| conformance | conformidad | ✅ |  |  |
+| conforming alternate version | versión alternativa conforme | ✅ |  | t1: «mecanismo <a>con apoyo de accesibilidad</a>» (anclas permutadas para leer natural). |
+| content | contenido (contenido web) | ✅ |  | Como Sidar. |
+| context-sensitive help | ayuda sensible al contexto | ⚠️ |  | dt real = alternativa GL; Sidar: «ayuda dependiente del contexto». Decidir. |
+| contrast ratio | relación de contraste | ⚠️ |  | es.json ×2 respalda la forma en uso; GL: «ratio». Decidir. |
+| correct reading sequence | secuencia de lectura correcta | ✅ |  | Orden real del dt; Sidar: «secuencia correcta de lectura». |
+| emergency | emergencia | ✅ |  |  |
+| essential | esencial | ✅ |  |  |
+| extended audio description | audiodescripción ampliada | ✅ |  |  |
+| flash | destello | ⚠️ |  | es.json respalda «destello» (×5) y los títulos 2.3.x lo usan; GL mantuvo «flash» (decisión 24-nov). Divergencia entre proyectos: ⚠️. |
+| functionality | funcionalidad | ✅ |  |  |
+| general flash and red flash thresholds | umbrales de destello general y de destello rojo | ⚠️ |  | dt real en plural encaja con los títulos 2.3.1. Ligado a flash/destello. |
+| human language | lengua humana | ⚠️ |  | dt real diverge de Sidar «idioma» (es.json 0). Decidir. |
+| idiom | modismo | ⚠️ |  | dt real diverge de Sidar «expresión idiomática» (es.json 0). Ejemplos intraducibles se conservan en su idioma (t1). Decidir. |
+| image of text | imagen de texto | ⚠️ |  | dt real en singular (EN también singular); Sidar en plural. Decidir. |
+| informative | informativo | ✅ |  |  |
+| input error | error de entrada | ⚠️ |  | dt real (forma corta GL); Sidar: «error en la entrada de datos». Decidir. |
+| jargon | jerga | ✅ |  |  |
+| keyboard interface | interfaz de teclado | ✅ |  | MouseKeys y valores de teclado quedan en inglés. |
+| label | etiqueta | ✅ |  |  |
+| large scale (text) | texto grande | ⚠️ |  | dt real diverge de Sidar «gran tamaño (texto)» (es.json 0). Decidir. |
+| legal commitments | compromisos legales | ✅ |  |  |
+| link purpose | propósito del enlace | ✅ |  |  |
+| live | en directo | ✅ |  |  |
+| lower secondary education level | nivel de educación secundaria inferior | ⚠️ |  | dt real = literal EN (GL); Sidar: «nivel mínimo de educación secundaria». Decidir. |
+| mechanism | mecanismo | ✅ |  |  |
+| media alternative for text | medio alternativo para el texto | ⚠️ |  | dt real diverge de Sidar «contenido multimedia alternativo al texto». Decidir. |
+| name | nombre | ✅ |  |  |
+| navigated sequentially | navegado secuencialmente | ⚠️ |  | dt real; Sidar: «navegada secuencialmente». Concordancia por decidir. |
+| non-text content | contenido no textual | ✅ |  |  |
+| normative | normativo | ✅ |  |  |
+| on a full-screen window | en una ventana a pantalla completa | ✅ |  |  |
+| paused | en pausa | ✅ |  | es.json ×1 respalda «en pausa»; Sidar usó infinitivo «pausar» en el dt. |
+| prerecorded | grabado | ✅ |  | dt unificado en la consolidación («pregrabado»→«grabado»); es.json «grabad» ×17 / «pregrabad» ×0. |
+| presentation | presentación | ✅ |  |  |
+| primary education level | nivel de educación primaria | ⚠️ |  | dt real = alternativa GL (concordancia); Sidar: «nivel de educación primario». Decidir. |
+| process | proceso | ✅ |  |  |
+| programmatically determined link context | contexto del enlace determinado por software | ⚠️ |  | Ligado a programmatically determined. |
+| programmatically determined | determinado por software (determinable por software) | ⚠️ |  | dt real añade el inciso, como Sidar. |
+| programmatically set | establecido por software | ⚠️ |  | dt real (forma GL); Sidar: «especificado por software». Decidir. |
+| pure decoration | decoración pura | ⚠️ |  | dt real = alternativa GL; Sidar: «simple decoración». Decidir. |
+| real-time event | evento en tiempo real | ✅ |  | Ejemplo corregido en consolidación: «no está grabada» (antes «pregrabada»). |
+| relationships | relaciones | ✅ |  |  |
+| relative luminance | luminancia relativa | ⚠️ |  | dt real y calculadora: «luminancia»; Sidar: «luminosidad» (es.json 0). Decidir. |
+| relied upon (technologies that are) | de las que se depende (tecnologías) | ⚠️ |  | dt canónico; 2 enlaces inline unificados en consolidación (index «en las que se confía» y accsup «imprescindibles»); Sidar: «de la que se depende (tecnología)» singular; t1 había propuesto «imprescindibles». Decidir definitivo. |
+| role | función | ⚠️ |  | dt real + título 4.1.2; es.json ×3; GL 24-nov: «rol». En código `role=` intacto. Divergencia entre proyectos. |
+| same functionality | misma funcionalidad | ✅ |  |  |
+| same relative order | mismo orden relativo | ✅ |  |  |
+| satisfies a success criterion | satisface un criterio de conformidad | ⚠️ |  | dt real coherente con la etiqueta SC fijada (criterio de conformidad). |
+| section | sección | ✅ |  |  |
+| set of web pages | conjunto de páginas web | ✅ |  |  |
+| sign language interpretation | interpretación en lengua de señas | ⚠️ |  | Ligado a sign language. |
+| sign language | lengua de señas | ⚠️ |  | es.json ×2 respalda; España también usa «lengua de signos». Decidir. |
+| specific sensory experience | experiencia sensorial específica | ✅ |  |  |
+| structure | estructura | ✅ |  |  |
+| supplemental content | contenido complementario | ⚠️ |  | dt real (forma GL); Sidar: «contenido suplementario» (es.json 0). Decidir. |
+| synchronized media | medios sincronizados | ⚠️ |  | dt real (forma GL); Sidar: «multimedia sincronizado» (es.json 0 para la forma en uso). Decidir. |
+| technology | tecnología (contenido web) | ✅ |  | Como Sidar. |
+| text alternative | alternativa de texto | ⚠️ |  | dt real diverge de Sidar «alternativa textual». Decidir. |
+| text | texto | ✅ |  |  |
+| used in an unusual or restricted way | usadas de una manera inusual o restringida | ⚠️ |  | dt real (participio plural fem.); EN singular. Decidir concordancia. |
+| user agent | agente de usuario | ⚠️ |  | dt real del lote; Sidar: «aplicaciones de usuario» (es.json ×1). Divergencia: ver sección Actores. |
+| user-controllable | controlable por el usuario | ⚠️ |  | dt real en singular; Sidar en plural. Decidir concordancia. |
+| user interface component | componente de interfaz de usuario | ✅ |  | dt real sin «de la»; Sidar: «componente de la interfaz de usuario». |
+| video-only | sólo vídeo | ✅ |  | es.json ×3 respalda «sólo» con tilde. |
+| video | vídeo | ⚠️ |  | «vídeo» (España) vs «video» (América); decidir convención. |
+| viewport | viewport | ⚠️ |  | Préstamo sin traducir (t1, uso Sidar). Decidir. |
+| visually customized | personalizable visualmente | ⚠️ |  | dt real diverge de Sidar «visualmente configurable». Decidir. |
+| web page | página web | ✅ |  |  |
 
 ### Definiciones añadidas en 2.1: `guidelines/terms/21` (14 fragmentos)
 
-| EN | ES (Sidar) | | Propuesto | Nota |
+| EN | ES (dt real) | | Propuesto | Nota |
 |---|---|---|---|---|
-| CSS pixel |  | ⚠️ | píxel CSS (candidata) |  |
-| down-event |  | ⚠️ |  |  |
-| keyboard shortcut |  | ⚠️ | atajo de teclado (candidata) |  |
-| motion animation |  | ⚠️ | animación de movimiento (en uso en el andamiaje) |  |
-| pointer input |  | ⚠️ | entrada de puntero (candidata) |  |
-| region |  | ⚠️ | región (candidata) |  |
-| set of web pages | conjunto de páginas web | ✅ | región (candidata) | Término 2.1 en el repositorio, pero Sidar 2.0 ya lo emplea. |
-| single pointer |  | ⚠️ | puntero único (en uso en el andamiaje) |  |
-| state |  | ⚠️ | estado (candidata) |  |
-| status message |  | ⚠️ | mensaje de estado (candidata) |  |
-| style property |  | ⚠️ | propiedad de estilo (candidata) |  |
-| target |  | ⚠️ | objetivo (candidata) |  |
-| up-event |  | ⚠️ |  |  |
-| user inactivity |  | ⚠️ | inactividad del usuario (candidata) |  |
+| CSS pixel | píxel CSS | ⚠️ |  | dt real. Confirmar lang="en" para «CSS». |
+| down-event | evento de bajada | ⚠️ |  | dt fijado en consolidación; en uso en 2.5.1/2.5.2 (×4) y en dragging-movement. |
+| keyboard shortcut | atajo de teclado | ⚠️ |  | dt real. |
+| motion animation | animación de movimiento | ⚠️ |  | dt real. |
+| pointer input | entrada de puntero | ⚠️ |  | dt real. |
+| region | región | ⚠️ |  | dt real. |
+| set of web pages | conjunto de páginas web | ✅ |  |  |
+| single pointer | puntero único | ⚠️ |  | dt real (sc22). |
+| state | estado | ⚠️ |  | dt real. |
+| status message | mensaje de estado | ⚠️ |  | dt real. |
+| style property | propiedad de estilo | ⚠️ |  | dt real. |
+| target | objetivo | ⚠️ |  | dt real; GL 6-nov descartó «diana». |
+| up-event | evento de subida | ⚠️ |  | dt fijado en consolidación; en uso ×3. |
+| user inactivity | inactividad del usuario | ⚠️ |  | dt real. |
 
 ### Definiciones añadidas en 2.2: `guidelines/terms/22` (5 fragmentos)
 
-| EN | ES (Sidar) | | Propuesto | Nota |
+| EN | ES (dt real) | | Propuesto | Nota |
 |---|---|---|---|---|
-| cognitive function test |  | ⚠️ | prueba de función cognitiva (en uso en el andamiaje) |  |
-| dragging movement |  | ⚠️ | movimiento de arrastre (en uso en el andamiaje) |  |
-| focus indicator |  | ⚠️ | indicador de foco (candidata) |  |
-| minimum bounding box |  | ⚠️ | caja delimitadora mínima (candidata) |  |
-| perimeter |  | ⚠️ | perímetro (candidata) |  |
+| cognitive function test | prueba de función cognitiva | ⚠️ |  | dt real (data-lt EN intacto). |
+| dragging movements | movimiento de arrastre | ⚠️ |  | dt real (data-lt EN intacto). |
+| focus indicator | indicador de foco | ⚠️ |  | dt real. |
+| bounding boxes | caja delimitadora mínima | ⚠️ |  | dt real (data-lt «bounding boxes|bounding box» EN intacto). |
+| perimeter | perímetro | ⚠️ |  | dt real. |
 
 ## Registro de decisiones
 
 Formato heredado de `docs/glosario-gl.md`: cada resolución (revisión
 humana, consulta externa o decisión de coordinación) se añade aquí como
 tabla fechada, se marca en su fila (✅/⚠️) y sólo entonces se propaga a
-los borradores. Nada registrado aún: el sembrado de hoy es el punto de
-partida.
+los borradores.
 
+### 2026-12-09 — consolidación lotes b1-b4 + t1-t6
+
+1. **criterio de conformidad** unificado en todo el árbol (64 sustituciones; ver tabla de arriba).
+2. **grabado** para *prerecorded* (dt + prosa; palabra del mapa Sidar).
+3. **de las que se depende** para *relied upon* (dt + 2 enlaces inline; «imprescindibles» sin enlace sigue siendo prosa).
+4. **evento de bajada / evento de subida** como dt de down-event/up-event (terms/21) y en `<a>` inline.
+5. **Reorganización** para *Reflow* (duda b4 resuelta).
+6. h4 4.1.1 «Procesamiento (Obsoleto y eliminado)» + mención del índice alineada.
+7. 11 menciones de títulos del índice corregidas (fragmento manda): auth (mínima)/(mejorada), foco no ocultado, paréntesis sobrante de la línea 791.
+8. **Separador decimal: punto** (4 numerales corregidos: 1,5→1.5 ×2; 1,2→1.2 y 1,5→1.5 en large-scale; 0,0213→0.0213 en css-pixel). Numerales EN byte-idénticos; paridad numérica verificada (0 fallos).
+9. Glosario recalibrado contra los h4 y dt REALES del árbol (esta pasada); columnas «Propuesto» contaminadas de la semilla eliminadas.
