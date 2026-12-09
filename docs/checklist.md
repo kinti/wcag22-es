@@ -1,4 +1,4 @@
-# WCAG 2.2 galego: checklist de progreso
+# WCAG 2.2 español: checklist de progreso
 
 Fuente: w3c/wcag @ tag `WCAG22-20241212` · generado con `tools/gen_checklist.py` · 199 piezas en total.
 

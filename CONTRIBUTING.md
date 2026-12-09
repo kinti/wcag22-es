@@ -1,59 +1,71 @@
-# Como colaborar / Cómo colaborar / How to contribute
+# Cómo colaborar
 
-Grazas por axudar a que as WCAG 2.2 teñan a súa primeira tradución ao galego.
-Esta é a primeira da historia e pretende chegar a ser **Candidata a Tradución
-Autorizada** do W3C, así que a calidade é o obxectivo número un.
+Gracias por ayudar a que las WCAG 2.2 tengan una buena traducción al
+español. Este repositorio es la **copia de trabajo en español** del método de
+[`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl) (la primera
+traducción de las WCAG al gallego), y pretende seguir la misma ruta hacia
+una **Traducción Autorizada** del W3C, así que la calidad es el objetivo
+número uno.
 
-## Que se necesita
+## Qué se necesita
 
-- **Revisión técnica de accesibilidade**: persoas que dominen WCAG e poidan
-  comprobar que cada criterio di exactamente o que di o orixinal en inglés.
-- **Revisión lingüística**: falantes de galego con formación en tradución
-  (a industria, o [Instituto da Lingua Galega](https://ilg.usc.gal/) e o
-  [programa Mancomún](https://mancomun.gal/) da Xunta son as referencias que
-  buscamos incorporar formalmente).
-- **Organizacións representativas**: entidades de persoas usuarias da lingua e
-  de persoas con discapacidade que queiran formar parte do grupo de revisión
-  que a política W3C esixe para unha Tradución Autorizada.
+- **Revisión técnica de accesibilidad**: personas que dominen WCAG y puedan
+  comprobar que cada criterio dice exactamente lo que dice la original en
+  inglés.
+- **Revisión lingüística**: personas con formación en traducción al español
+  y en terminología (el español cuenta con una referencia consolidada:
+  la traducción 2.0 de [Fundación Sidar](https://www.sidar.org/) sembró
+  nuestro [`docs/glosario-es.md`](docs/glosario-es.md); se buscan revisores
+  para ratificar o corregir sus decisiones).
+- **Organizaciones representativas**: entidades de personas usuarias de la
+  lengua y de personas con discapacidad que quieran formar parte del grupo
+  de revisión que la política W3C exige para una Traducción Autorizada.
 
-## Como propoñer correccións
+## Cómo proponer correcciones
 
-Abre unha [incidencia](https://github.com/kinti/wcag22-gl/issues/new) con este
-formato (permite avaliar e aplicar rápido):
+Abre una incidencia en el repositorio con este formato (permite evaluar y
+aplicar rápido):
 
 ```
-Apartado:        2.4.7 Foco Visible / Glosario «contrasinal» / §5 Conformidade
-Texto actual:    «...texto galego tal como está agora...»
-Proposta:        «...texto galego que propoñes...»
-Xustificación:   por que (norma RAG, Termigal, sentido do orixinal EN,
-                 práctica da accesibilidade en galego, ...)
-Referencia EN:   cita curta do orixinal inglés, se procede
+Apartado:        2.4.7 Foco visible / Glosario «contraseña» / §5 Conformidad
+Texto actual:    «...texto español tal como está ahora...»
+Propuesta:       «...texto español que propones...»
+Justificación:   por qué (referencia Sidar, uso de la accesibilidad en español,
+                 sentido del original EN, ...)
+Referencia EN:   cita corta del original inglés, si procede
 ```
 
-Podes enviar lotes (unha incidencia por pauta ou capítulo). Non precises
-abrir un pull request para correccións de texto: valen as incidencias; os
-mantedores aplican e rexistran no glosario canónico
-(`docs/glosario-gl.md`), que é o documento que fai cumprir o control de
+Puedes enviar lotes (una incidencia por pauta o capítulo). No hace falta
+abrir un pull request para correcciones de texto: valen las incidencias; los
+mantenedores las aplican y las registran en el glosario canónico
+(`docs/glosario-es.md`), que es el documento que hace cumplir el control de
 coherencia.
 
-## Normas do proxecto (as duras do W3C)
+## Reglas del proyecto (las duras del W3C)
 
-- **Non se traducen os ids nin se toca o CSS**: as áncoras do orixinal e da
-  tradución deben coincidir.
-- Todo o texto que permaneza en inglés levara `lang="en"`.
-- A orixinal inglesa é a única versión normativa: calquera emenda debe
-  xustificarse contra ela, non contra outra tradución.
-- O glosario (`docs/glosario-gl.md`) é canónico: un cambio de termo entra
-  alí primeiro e logo propágase.
+- **La original inglesa es la única versión normativa y la única fuente de
+  traducción**: toda enmienda se justifica contra ella. Se traduce
+  **EN→ES; nunca GL→ES** (el texto gallego heredado de `kinti/wcag22-gl` es
+  referencia de método, no fuente).
+- **No se traducen los ids ni se toca el CSS**: las anclas del original y de
+  la traducción deben coincidir.
+- Todo el texto que permanezca en inglés llevará `lang="en"`.
+- El glosario (`docs/glosario-es.md`) es canónico: un cambio de término entra
+  allí primero y luego se propaga. El QA de coherencia grepea contra él.
+- Las cadenas de UI generadas (secno «Criterio de Éxito», notas, cabecera
+  ReSpec) se traducen en el paso de export, igual que en el proyecto
+  fuente.
 
-## Como xerar o documento
+## Cómo generar el documento
 
-Ver `README.md` § «Como ler e xerar o documento»: preview determinista,
-captura do render e `tools/make_export.py` (auto-comproba restos de inglés).
+Ver `README.md` § «Cómo leer y generar el documento»: preview
+determinista, captura del render y `tools/make_export.py` (autocomprueba
+restos de inglés).
 
-## Ruta cara á Tradución Autorizada
+## Ruta hacia la Traducción Autorizada
 
-1. Esta tradución voluntaria proponse como *Candidate Authorized
-   Translation* (a política W3C permite promocionar unha tradución existente).
-2. Período de revisión pública de polo menos 30 días en lista dedicada.
-3. Decisión do W3C → publicación con endoso + páxina de erratas permanente.
+1. Esta traducción voluntaria se propone como *Candidate Authorized
+   Translation* (la política W3C permite promocionar una traducción
+   existente).
+2. Período de revisión pública de al menos 30 días en lista dedicada.
+3. Decisión del W3C → publicación con endoso + página de erratas permanente.

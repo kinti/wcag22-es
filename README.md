@@ -1,63 +1,62 @@
-# Pautas de Accesibilidade para o Contido Web (WCAG) 2.2: tradución ao galego
+# Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2: traducción al español
 
-> **English summary.** This repository holds an *unofficial draft* Galician
+> **English summary.** This repository is the *Spanish working copy* of the
+> Galician WCAG 2.2 translation project
+> ([kinti/wcag22-gl](https://github.com/kinti/wcag22-gl)): the same method,
+> tooling and QA gates, ported to produce an unofficial Spanish draft
 > translation of [WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/)
-> (W3C Recommendation, 12 December 2024): the first WCAG translation into
-> Galician. All 199 pieces are translated; external human review is pending.
-> Our goal is to keep improving it with the community and, in the future,
-> to propose it as a W3C Candidate Authorized Translation once a stakeholder
-> group is established, per the W3C translation policy.
-> Contributions welcome: see `CONTRIBUTING.md`. Read the current draft at
-> `work/export/index.html` (open it locally or serve the folder over HTTP).
+> (W3C Recommendation, 12 December 2024). The scaffold (`index.html`, docs,
+> checklist, glossary) is already Spanish; the SC/term fragments are being
+> translated from the English original in parallel — **the Galician text is
+> never translated GL→ES**. Canonical term base: `docs/glosario-es.md`,
+> seeded from the Fundación Sidar Spanish 2.0 reference. Contributions
+> welcome: see `CONTRIBUTING.md`. This copy is local-only (no remotes).
 
-## Que é
+## Qué es
 
-Borrador da **primeira traducción das WCAG ao galego**: non existe ningunha,
-autorizada nin non oficial, en ningunha versión. Tradúcese o documento
-completo: os 86 criterios de éxito vixentes, as definicións do glosario
-normativo, a introdución, a sección de conformidade e os recoñecementos (199
-pezas, listadas en `docs/checklist.md`).
+**Copia de trabajo en español** del método de traducción WCAG del proyecto
+gallego [`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl): misma
+estructura, mismos herramientas y mismas reglas de calidad, adaptadas al
+español. Se traduce el documento completo: los 87 criterios de éxito (más el
+4.1.1 obsoleto que sigue en el documento), las definiciones del glosario
+normativo, la introducción, la sección de conformidad y los reconocimientos
+(199 piezas, listadas en `docs/checklist.md`).
 
-É unha tradución **non oficial**: non está revisada nin avalada polo W3C. A
-única versión oficial e normativa é a
-[orixinal inglesa](https://www.w3.org/TR/WCAG22/).
+Estado del andamiaje: `work/guidelines/index.html` (introducción,
+conformidad, registro de cambios y estructura de datos-include) ya está en
+español; los fragmentos de criterios (`work/guidelines/sc/`) y definiciones
+(`work/guidelines/terms/`) están en traducción.
 
-## Quen a impulsa
+Es una traducción **no oficial**: no está revisada ni avalada por el W3C. La
+única versión oficial y normativa es la
+[original inglesa](https://www.w3.org/TR/WCAG22/).
 
-**[Jesús Quintana Fernández](https://a11y.es)**, fundador de
-[a11y.es](https://a11y.es/), tradutor e coordinador do proxecto.
-Anuncio público de intención enviado á lista
-[`w3c-translators`](https://lists.w3.org/Archives/Public/w3c-translators/2026OctDec/0002.html)
-do W3C o 20 de outubro de 2026, e camiño de tradución voluntaria acordado
-co W3C na reunión do 20 de novembro de 2026, coa intención de considerar
-a candidatura de tradución autorizada cando o grupo de stakeholders estea
-constituído.
+## De dónde viene el método
 
-## Quen revisa
+Repositorio fuente: **[`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl)**,
+la primera traducción de las WCAG al gallego (borrador completo de las 199
+piezas, en revisión). Este repositorio es su gemelo español: hereda el
+flujo de export reproducible, los controles de coherencia y la disciplina de
+glosario canónico. Regla de oro heredada: **todo el texto se traduce
+EN→ES contra la original inglesa; el gallego es solo referencia de método,
+nunca fuente de traducción**.
 
-A revisión lingüística e técnica está en marcha coa participación de:
+## Referencia terminológica española
 
-- **Inés Veiga Mateos**: terminóloga do
-  [Instituto da Lingua Galega](https://ilg.usc.gal/) (centro de
-  investigación da [Universidade de Santiago de Compostela](https://www.usc.gal/)) e de
-  [Termigal](https://academia.gal/) (o portal de terminoloxía galega de
-  referencia, no [Centro Ramón Piñeiro](https://www.cirp.gal/) para a
-  Investigación en Humanidades).
-- **Olga Carreras Montoto** ([Usable y Accesible](https://www.usableyaccesible.com/)): revisora de accesibilidade e usabilidade.
-- **FAxPG** ([faxpg.es](https://faxpg.es/)): Federación de Asociacións de Persoas Xordas de Galicia.
-- **Fundación Ronsel** ([fundacionronsel.org](https://fundacionronsel.org/)): fundación de inclusión social e empregabilidade; revisión en linguaxe clara e perspectiva de persoas usuarias con competencias dixitais diversas.
+La base de términos canónica es [`docs/glosario-es.md`](docs/glosario-es.md):
+EN→ES, sembrada con la referencia española 2.0 de
+**Fundación Sidar** (caché local en `docs/es-sidar/`, generada con
+`tools/gen_es_cache.py`). Donde Sidar 2.0 no cubre un término (2.1/2.2), la
+celda ES queda vacía con columna «Propuesto» abierta; las marcas ✅/⚠️
+siguen el formato del glosario gallego (`docs/glosario-gl.md`, que se conserva
+aquí como referencia del método). El control de coherencia grepea contra el
+glosario: una decisión de término entra allí primero y luego se propaga.
 
-**Quen queira sumarse**, ten as portas abertas: ler un criterio, votar as
-palabras aínda abertas ou contar eratas serve igual (ver
-[`docs/revisores/preguntas-abertas.md`](docs/revisores/preguntas-abertas.md)).
-Todo o que participe figurará nos agradecementos e no equipo de revisión da
-Candidata.
+## Fuente
 
-## Fonte
-
-A **Recomendación inglesa do 12 de decembro de 2024**: repositorio
-[`w3c/wcag`](https://github.com/w3c/wcag), tag `WCAG22-20241212`. A copia de
-traballo está en `source/` (excluída de Git). Para reproducila:
+La **Recomendación inglesa del 12 de diciembre de 2024**: repositorio
+[`w3c/wcag`](https://github.com/w3c/wcag), tag `WCAG22-20241212`. La copia de
+trabajo está en `source/` (excluida de Git). Para reproducirla:
 
 ```sh
 git clone --depth 1 --branch WCAG22-20241212 https://github.com/w3c/wcag source
@@ -65,124 +64,84 @@ git clone --depth 1 --branch WCAG22-20241212 https://github.com/w3c/wcag source
 
 ## Estado
 
-| Peza | Estado |
+| Pieza | Estado |
 |---|---|
-| 87 criterios de éxito + 102 definicións + índice + luminancia + input purposes + fixup.js + recoñecementos | ✅ traducidos (199/199) |
-| Corrección humana (redonda a redonda) | 🔄 feita sobre o borrador; continua |
-| Revisión lingüística e técnica externa | ⏳ **pendente**: buscamos revisores |
-| Validadores W3C (markup, ligazóns, CSS, i18n) | ⏳ na entrega |
+| Andamiaje (index.html, README, CONTRIBUTING, checklist, glosario-es) | ✅ portado al español |
+| 88 fragmentos de criterios + 102 definiciones + especiales + reconocimientos | ⏳ **pendiente** (199/199 en `docs/checklist.md`) |
+| Glosario canónico EN→ES | ✅ sembrado desde Sidar 2.0; decisiones ⚠️ abiertas |
+| Corrección humana y revisión externa | ⏳ pendiente |
+| Validadores W3C (markup, enlaces, CSS, i18n) | ⏳ en la entrega |
 
-O estado por ficheiro está en `docs/checklist.md`; as decisións terminolóxicas
-fechadas, en `docs/glosario-gl.md` (canónico: o control de coherencia grepa
-contra el).
+## Cómo leer y generar el documento
 
-## Obxectivo
-
-Preparar a **Candidata a Tradución Autorizada** (*Candidate Authorized
-Translation*) segundo a
-[Policy for Authorized W3C Translations](https://www.w3.org/2005/02/TranslationPolicy):
-a política permite propoñer unha tradución voluntaria existente como
-candidata, que pasa por un período de revisión pública de polo menos 30 días
-antes de ser endosada polo W3C e publicada en w3.org.
-
-## Colaboración: buscamos revisores
-
-- **Revisores técnicos** (accesibilidade): verificar que cada criterio di o
-  que di o orixinal.
-- **Revisores lingüísticos** (galego): terminoloxía, estilo, coherencia coa
-  normativa [RAG](https://academia.gal/)/[Termigal](https://academia.gal/).
-- **Organizacións representativas** (universidades, entidades do ámbito da
-  lingua e da accesibilidade): o grupo de interese que a política W3C esixe
-  para unha tradución autorizada.
-
-Ver `CONTRIBUTING.md`.
-
-## Como participar
-
-Abre unha **incidencia** co formato: apartado afectado, texto actual,
-proposta e xustificación (con cita do orixinal inglés se procede). As
-correccións de texto non necesitan pull request: valen as incidencias; os
-mantedores aplícannas e rexístranas no glosario canónico.
-
-## Como ler e xerar o documento
-
-**Ler o borrador actual**: está publicado en
-**<https://kinti.github.io/wcag22-gl/>** (GitHub Pages serve o contido de
-`work/export/`: a páxina de entrada é o propio documento traducido, co
-aviso de tradución non oficial arriba).
-
-Tamén podes lelo en local: abre `work/export/index.html` nun navegador (con
-`work/export/fixup.js` e `work/export/guidelines.css` ao lado), ou serve a
-carpeta por HTTP:
+Igual que en el proyecto gallego (ver
+[`kinti/wcag22-gl`](https://github.com/kinti/wcag22-gl) § «Como ler e xerar o
+documento»):
 
 ```sh
-cd work/export
-python3 -m http.server 8080
-# http://localhost:8080/index.html
-```
-
-**Xerar o export** (reproducible):
-
-```sh
-# 1) inline determinista dos data-include (o servidor solto falla fetches ao azar)
+# 1) inline determinista de los data-include (el servidor suelto falla fetches al azar)
 python3 tools/inline_preview.py work/guidelines/index.html work/guidelines work/guidelines/index-inlined.html
 
-# 2) servir e capturar o render (ReSpec esixe HTTP; o HTML final vén do render)
+# 2) servir y capturar el render (ReSpec exige HTTP; el HTML final viene del render)
 cd work/guidelines && python3 -m http.server 8080
-# abrir http://localhost:8080/index-inlined.html e gardar o DOM renderizado
-# nun ficheiro BRUTO fóra de work/export/ (ex.: /tmp/export-bruto.html)
+# abrir http://localhost:8080/index-inlined.html y guardar el DOM renderizado
+# en un fichero BRUTO fuera de work/export/ (p. ej.: /tmp/export-bruto.html)
 
-# 3) post-proceso (cabaceira, sotd, UI, disclaimer; autocomproba restos de inglés)
+# 3) post-proceso (cabecera, sotd, UI, disclaimer; autocomprueba restos de inglés)
 python3 tools/make_export.py /tmp/export-bruto.html
-# SEN argumento procesa work/export/index.html no propio sitio (sobrescribe o
-# export traducido co bruto): usa sempre a ruta explícita
+# SIN argumento procesa work/export/index.html en el propio sitio (sobrescribe el
+# export con el bruto): usa siempre la ruta explícita
 
-# 4) comprobación da entrega contra a publicación congelada
+# 4) comprobación de la entrega contra la publicación congelada
 python3 tools/check_translation.py
 ```
 
-A entrega final ao W3C (paso 6.3 da política) son tres ficheiros:
-`index.html`, `relative-luminance.html` e `fixup.js`: ademais do
-`guidelines.css` para a lectura local.
+Mientras el export heredado del proyecto gallego no se regenere, los
+comprobadores calibrados para GL (`check_translation.py`) se aplican contra
+el borrador gallego y sirven de prueba de humo del entorno, no de la
+traducción española.
 
-## Estrutura do repositorio
+## Estructura del repositorio
 
 ```
 ├── README.md                  Este documento
-├── LICENSE.md                 Licencia W3C do documento + condicións da tradución
-├── CONTRIBUTING.md            Como propoñer correccións
+├── LICENSE.md                 Licencia W3C del documento + condiciones de la traducción (heredado de wcag22-gl)
+├── CONTRIBUTING.md            Cómo proponer correcciones
 │
-├── work/                      Fontes e recursos da tradución
+├── work/                      Fuentes y recursos de la traducción
 │   ├── guidelines/            Fragmentos editables (sc/, terms/, index…)
-│   ├── acknowledgements/      Recoñecementos
-│   ├── css/ script/ biblio.js Infraestrutura ReSpec
-│   ├── fixup.js               3 cadeas de UI do sitio orixinal
-│   └── export/                Borrador HTML para ler e revisar
-│       ├── index.html · relative-luminance.html · fixup.js · guidelines.css
+│   ├── acknowledgements/      Reconocimientos
+│   ├── css/ script/ biblio.js Infraestructura ReSpec
+│   ├── fixup.js               3 cadenas de UI del sitio original
+│   └── export/                Borrador HTML para leer y revisar
 │
 ├── docs/
-│   ├── glosario-gl.md         Terminología inglés-galego (canónica)
-│   ├── checklist.md           Estado de tradución e revisión
-│   └── baseline-qa/           Auditoría base do orixinal (referencia de calidade)
+│   ├── glosario-es.md         Terminología inglés-español (canónica)
+│   ├── glosario-gl.md         Glosario gallego del proyecto fuente (referencia de método)
+│   ├── checklist.md           Estado de traducción y revisión (199 piezas)
+│   ├── baseline-qa/           Auditoría base del original (referencia de calidad)
+│   └── revisores/             Preguntas abiertas del proyecto fuente (referencia)
 │
-└── tools/                     Xeración e comprobacións
-    ├── inline_preview.py      Inline determinista dos data-include
-    ├── make_export.py         Post-proceso do export (autocomprobación)
+└── tools/                     Generación y comprobaciones
+    ├── inline_preview.py      Inline determinista de los data-include
+    ├── make_export.py         Post-proceso del export (autocomprobación)
     ├── check_translation.py   Entrega vs publicación congelada
-    └── gen_checklist.py       Regenera docs/checklist.md
+    ├── gen_checklist.py       Regenera docs/checklist.md
+    └── gen_es_cache.py        Extrae la caché Sidar (docs/es-sidar/es.json)
 ```
 
-`docs/sbs/` (fichas EN|ES|GL) e `docs/es-sidar/` (caché da referencia
-española 2.0 de Fundación Sidar) son **material de traballo local**: non se
-reparten neste repositorio porque conteñen texto dunha tradución allea con
-copyright propio (dispoñibles baixo solicitude).
+`docs/sbs/` (fichas EN|ES|GL) y `docs/es-sidar/` (caché de la referencia
+española 2.0 de Fundación Sidar) son **material de trabajo local**: no se
+reparten en el repositorio porque contienen texto de una traducción ajena
+con copyright propio (disponibles bajo solicitud).
 
-`source/` (copia inglesa do tag) está excluída de Git; descargable coa orde
-de arriba.
+`source/` (copia inglesa del tag) está excluida de Git; descargable con la
+orden de arriba.
 
 ## Licencia
 
-Documento orixinal © W3C baixo o
+Documento original © W3C bajo el
 [W3C Document License](https://www.w3.org/copyright/document-license-2023/).
-Tradución © 2026 Jesús Quintana Fernández baixo a mesma licencia. Ver
-[LICENSE.md](LICENSE.md).
+La traducción gallega de la que procede este método es © 2026 Jesús Quintana
+Fernández (ver [LICENSE.md](LICENSE.md)); la traducción española se publica
+bajo la misma licencia.

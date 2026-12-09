@@ -83,7 +83,7 @@ def main() -> int:
     )
 
     header = (
-        "# WCAG 2.2 galego: checklist de progreso\n\n"
+        "# WCAG 2.2 español: checklist de progreso\n\n"
         f"Fuente: w3c/wcag @ tag `WCAG22-20241212` · generado con "
         f"`tools/gen_checklist.py` · {total} piezas en total.\n\n"
         "Estados: ☐ pending · ✎ draft · ✓ reviewed (humano) · ★ approved\n\n"
