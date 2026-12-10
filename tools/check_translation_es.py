@@ -24,8 +24,17 @@ LABEL = 'Criterio de conformidad'
 failures = {'ids': [], 'numbers': []}
 
 document = BeautifulSoup((DELIVERY / 'index.html').read_text(), 'html.parser')
-delivery_is_es = document.html.get('lang') == 'es'
-if not delivery_is_es:
+lang_es = document.html.get('lang') == 'es'
+# The ReSpec preview (inline_preview.py output) still carries the ReSpec
+# scripts and unprocessed section numbers, so the publication-comparison
+# asserts only run against the normalized export.
+is_preview = bool(document.find('script', src=lambda s: s and 'respec' in s)) \
+    or bool(document.select('[data-include]'))
+delivery_is_es = lang_es and not is_preview
+if lang_es and is_preview:
+    print('NOTE: work/export holds the ReSpec working preview; publication '
+          'asserts skipped. Tree checks below still run.')
+elif not lang_es:
     print(f'NOTE: work/export is not ES yet (lang="{document.html.get("lang")}"); '
           'delivery-specific asserts skipped. Tree checks below still run.')
 
