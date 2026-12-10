@@ -14,7 +14,54 @@ DATA = json.loads((ROOT / 'tools/original-published-data.json').read_text())
 HEADINGS = json.loads((ROOT / 'tools/original-heading-ids.json').read_text())
 
 
-def finish_export(text: str) -> str:
+LOCALES = {
+    'gl': {
+        'head_replacements': {
+            'Editors:': 'Editores:', 'Former editors:': 'Editores anteriores:',
+            'Until': 'Ata', 'julio': 'xullo', 'marzo': 'marzo',
+            'pull requests': 'solicitudes de incorporación de cambios',
+            'liability': 'responsabilidade', 'trademark': 'marcas rexistradas',
+            'document use': 'uso do documento', 'rules apply.': 'son aplicables.',
+        },
+        'and_word': 'e',
+        'months': ('xaneiro', 'febreiro', 'marzo', 'abril', 'maio', 'xuño',
+                   'xullo', 'agosto', 'setembro', 'outubro', 'novembro', 'decembro'),
+        'published_prefix': 'do ',
+        'not_mentioned': 'Non mencionado neste documento.',
+        'attr_replacements': (
+            ('Permalink for Appendix ', 'Ligazón permanente para o apéndice '),
+            ('definition:', 'a definición:'),
+            ('Activate to close this dialog.', 'Activar para pechar este diálogo.'),
+            ('Separator for header', 'Separador da cabeceira'),
+            ('W3C Document License', 'Licenza de documentos do W3C'),
+        ),
+    },
+    'es': {
+        'head_replacements': {
+            'Editors:': 'Editores:', 'Former editors:': 'Editores anteriores:',
+            'Until': 'Hasta',
+            'pull requests': 'solicitudes de incorporación de cambios',
+            'liability': 'responsabilidad', 'trademark': 'marcas registradas',
+            'document use': 'uso del documento', 'rules apply.': 'se aplican.',
+        },
+        'and_word': 'y',
+        'months': ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                   'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'),
+        'published_prefix': 'del ',
+        'not_mentioned': 'No mencionado en este documento.',
+        'attr_replacements': (
+            ('Permalink for Appendix ', 'Enlace permanente para el apéndice '),
+            ('definition:', 'la definición:'),
+            ('Activate to close this dialog.', 'Activar para cerrar este diálogo.'),
+            ('Separator for header', 'Separador de la cabecera'),
+            ('W3C Document License', 'Licencia de documentos del W3C'),
+        ),
+    },
+}
+
+
+def finish_export(text: str, locale: str = 'gl') -> str:
+    L = LOCALES[locale]
     soup = BeautifulSoup(text, 'html.parser')
     # Runtime controls lose their event listeners in a DOM capture. Let fixup.js
     # recreate them, using the same stylesheet set as the published original.
@@ -30,26 +77,18 @@ def finish_export(text: str) -> str:
         if re.match(r'-?\d+\.\d+%', str(comment)):
             comment.extract()
 
-    replacements = {
-        'Editors:': 'Editores:', 'Former editors:': 'Editores anteriores:',
-        'Until': 'Ata', 'julio': 'xullo', 'marzo': 'marzo',
-        'pull requests': 'solicitudes de incorporación de cambios',
-        'liability': 'responsabilidade', 'trademark': 'marcas rexistradas',
-        'document use': 'uso do documento', 'rules apply.': 'son aplicables.',
-    }
     for node in soup.select('.head')[0].find_all(string=True):
         if not isinstance(node, Comment):
             value = str(node)
-            for old, new in replacements.items():
+            for old, new in L['head_replacements'].items():
                 value = value.replace(old, new)
             if value.strip() == 'and':
-                value = value.replace('and', 'e')
+                value = value.replace('and', L['and_word'])
             node.replace_with(value)
-    months = ('xaneiro', 'febreiro', 'marzo', 'abril', 'maio', 'xuño',
-              'xullo', 'agosto', 'setembro', 'outubro', 'novembro', 'decembro')
+    months = L['months']
     for node in soup.select('.head time[datetime]'):
         year, month, day = map(int, node['datetime'].split('-'))
-        prefix = 'do ' if 'dt-published' in node.get('class', []) else ''
+        prefix = L['published_prefix'] if 'dt-published' in node.get('class', []) else ''
         node.clear()
         node.string = f'{prefix}{day} de {months[month-1]} de {year}'
 
@@ -116,7 +155,7 @@ def finish_export(text: str) -> str:
             node.decompose()
         links = actual.get('#' + definition['id'], [])
         paragraph = soup.new_tag('p')
-        paragraph.string = 'Mencionado en:' if links else 'Non mencionado neste documento.'
+        paragraph.string = 'Mencionado en:' if links else L['not_mentioned']
         panel.append(paragraph)
         if links:
             listing = soup.new_tag('ul')
@@ -139,11 +178,8 @@ def finish_export(text: str) -> str:
     for node in soup.select('[aria-label], [title]'):
         for attr in ('aria-label', 'title'):
             if node.has_attr(attr):
-                node[attr] = node[attr].replace('Permalink for Appendix ', 'Ligazón permanente para o apéndice ')
-                node[attr] = node[attr].replace('definition:', 'a definición:')
-                node[attr] = node[attr].replace('Activate to close this dialog.', 'Activar para pechar este diálogo.')
-                node[attr] = node[attr].replace('Separator for header', 'Separador da cabeceira')
-                node[attr] = node[attr].replace('W3C Document License', 'Licenza de documentos do W3C')
+                for old, new in L['attr_replacements']:
+                    node[attr] = node[attr].replace(old, new)
 
     # Proper names retained in English need a language tag when part of prose.
     for node in soup.find_all(string=re.compile('Accessibility Guidelines Working Group')):

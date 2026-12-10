@@ -47,9 +47,9 @@
       jumpToToc: 'Zum Inhaltsverzeichnis springen',
     },
     es: {
-      collapseSidebar: 'Colapsar barra lateral',
-      expandSidebar: 'Mostrar barra lateral',
-      jumpToToc: 'Ir al índice',
+      collapseSidebar: 'Contraer la barra lateral',
+      expandSidebar: 'Desplegar la barra lateral',
+      jumpToToc: 'Ir al índice de contenidos',
     },
     ja: {
       collapseSidebar: 'サイドバーを折りたたむ',
