@@ -273,9 +273,10 @@ def main() -> int:
       <p>Erratas: <a href="errata.html">página de erratas de la traducción al español</a>
       (registro público a través de las
       <a href="https://github.com/kinti/wcag22-es/issues">incidencias del repositorio kinti/wcag22-es</a>).</p>
-      <p>Traducción liderada por Jesús Quintana (<a href="https://a11y.es/">a11y.es</a>)
+      <p>Traducción liderada por Jesús Quintana (<a href="https://achander.com/">achander.com</a>)
       como <span lang="en">Lead Translation Organization</span> (propuesta), con la referencia
       terminológica de la traducción española de WCAG 2.0 de Fundación Sidar.</p>
+      <p>Revisión: ADDAW (Asociación por la Defensa del Derecho de la Accesibilidad Web).</p>
     </section>
     '''
     t = re.sub(r"(<body\b[^>]*>)", r"\1\n" + DISCLAIMER, t, count=1)
