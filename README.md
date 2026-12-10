@@ -10,7 +10,9 @@
 > translated from the English original in parallel — **the Galician text is
 > never translated GL→ES**. Canonical term base: `docs/glosario-es.md`,
 > seeded from the Fundación Sidar Spanish 2.0 reference. Contributions
-> welcome: see `CONTRIBUTING.md`. This copy is local-only (no remotes).
+> welcome: see `CONTRIBUTING.md`. Working-draft site:
+> **<https://kinti.github.io/wcag22-es/>** (GitHub Pages serves the
+> rendered preview in `work/export`).
 
 ## Qué es
 
