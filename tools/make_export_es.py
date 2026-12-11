@@ -276,7 +276,13 @@ def main() -> int:
       <p>Traducción liderada por Jesús Quintana (<a href="https://achander.com/">achander.com</a>)
       como <span lang="en">Lead Translation Organization</span> (propuesta), con la referencia
       terminológica de la traducción española de WCAG 2.0 de Fundación Sidar.</p>
-      <p>Revisión: ADDAW (Asociación por la Defensa del Derecho de la Accesibilidad Web).</p>
+      <p>Revisión lingüística y técnica en marcha con la participación de
+      <a href="https://addaw.org/" hreflang="es">ADDAW</a>
+      (Asociación por la Defensa del Derecho de la Accesibilidad Web) y de
+      Olga Carreras Montoto
+      (<a href="https://www.usableyaccesible.com/" hreflang="es">Usable y Accesible</a>).
+      Quien quiera sumarse a la revisión, tiene las puertas abiertas: toda aportación figurará
+      en el equipo de revisión de la Candidata.</p>
     </section>
     '''
     t = re.sub(r"(<body\b[^>]*>)", r"\1\n" + DISCLAIMER, t, count=1)
