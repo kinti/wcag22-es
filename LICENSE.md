@@ -25,7 +25,7 @@ de la licencia es la publicada por el W3C en el enlace anterior.
 ## 2. La traducción
 
 Copyright © 2026 **Jesús Quintana Fernández ([achander.com](https://achander.com))** para la
-traducción al galego. La traducción se distribuye bajo el mismo
+traducción al español. La traducción se distribuye bajo el mismo
 [W3C Document License](https://www.w3.org/copyright/document-license-2023/)
 que el original.
 
