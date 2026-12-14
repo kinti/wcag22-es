@@ -276,12 +276,15 @@ def main() -> int:
       <a href="https://github.com/kinti/wcag22-es/issues">incidencias del repositorio kinti/wcag22-es</a>).</p>
       <p>Traducción liderada por Jesús Quintana (<a href="https://achander.com/">achander.com</a>)
       como <span lang="en">Lead Translation Organization</span> (propuesta), con la referencia
-      terminológica de la traducción española de WCAG 2.0 de Fundación Sidar.</p>
+      terminológica de la traducción española de WCAG 2.0 de la
+      <a href="https://www.sidar.org/" hreflang="es">Fundación Sidar - Acceso Universal</a>.</p>
       <p>Revisión lingüística y técnica en marcha con la participación de
       <a href="https://addaw.org/" hreflang="es">ADDAW</a>
       (Asociación por la Defensa del Derecho de la Accesibilidad Web), de
       <a href="https://www.linkedin.com/in/chaals/" hreflang="en">Chaals Nevile</a>
-      (<span lang="en">Charles McCathieNevile</span>) y de
+      (<span lang="en">Charles McCathieNevile</span>), de la
+      <a href="https://www.sidar.org/" hreflang="es">Fundación Sidar - Acceso Universal</a>
+      y de
       Olga Carreras Montoto
       (<a href="https://www.usableyaccesible.com/" hreflang="es">Usable y Accesible</a>).
       Quien quiera sumarse a la revisión, tiene las puertas abiertas: toda aportación figurará
